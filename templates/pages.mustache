@@ -1,0 +1,64 @@
+{{!
+    This file is part of Moodle - https://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+}}
+{{!
+    @template tool_speedup/pages
+
+    Pages ranked by total time users spent waiting on them.
+
+    Example context (json):
+    {"rows": [], "hasrows": false}
+}}
+<div class="tsu-card">
+    <div class="tsu-card-head">
+        <div><h3 class="tsu-card-title">{{#str}} pages_title, tool_speedup {{/str}}</h3><p class="tsu-card-sub">{{#str}} pages_sub, tool_speedup {{/str}}</p></div>
+    </div>
+    {{#hasrows}}
+    <div class="tsu-table-wrap">
+        <table class="tsu-table">
+            <thead>
+                <tr>
+                    <th>{{#str}} col_page, tool_speedup {{/str}}</th>
+                    <th class="num">{{#str}} col_requests, tool_speedup {{/str}}</th>
+                    <th class="num">{{#str}} col_p50, tool_speedup {{/str}}</th>
+                    <th class="num">{{#str}} col_p95, tool_speedup {{/str}}</th>
+                    <th class="num">{{#str}} col_queries, tool_speedup {{/str}}</th>
+                    <th class="num">{{#str}} col_dbtime, tool_speedup {{/str}}</th>
+                    <th class="num">{{#str}} col_sesswait, tool_speedup {{/str}}</th>
+                    <th class="num">{{#str}} col_errors, tool_speedup {{/str}}</th>
+                    <th>{{#str}} col_share, tool_speedup {{/str}}</th>
+                </tr>
+            </thead>
+            <tbody>
+            {{#rows}}
+                <tr>
+                    <td><a class="tsu-route" href="{{url}}">{{route}}</a></td>
+                    <td class="num">{{requests}}</td>
+                    <td class="num">{{p50}}</td>
+                    <td class="num strong tsu-tone-{{p95tone}}">{{p95}}</td>
+                    <td class="num">{{dbq}}</td>
+                    <td class="num">{{dbms}}</td>
+                    <td class="num">{{sesswait}}</td>
+                    <td class="num {{#haserrors}}tsu-tone-poor strong{{/haserrors}}">{{errors}}</td>
+                    <td><div class="tsu-bar"><span style="width: {{bar}}%"></span></div><span class="tsu-meta">{{share}}</span></td>
+                </tr>
+            {{/rows}}
+            </tbody>
+        </table>
+    </div>
+    {{/hasrows}}
+    {{^hasrows}}<div class="tsu-note">{{#str}} nodata, tool_speedup {{/str}}</div>{{/hasrows}}
+</div>

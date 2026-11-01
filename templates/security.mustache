@@ -1,0 +1,77 @@
+{{!
+    This file is part of Moodle - https://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+}}
+{{!
+    @template tool_speedup/security
+
+    PHP security releases and end-of-life status for PHP, Moodle and the database.
+
+    Example context (json):
+    {"enabled": true, "rows": [{"name": "PHP", "version": "8.3.6", "sapi": "fpm-fcgi", "cycle": "8.3", "status": "ok",
+     "statusname": "Supported", "tone": "good", "eol": "31 December 2027", "support": "–", "latest": "8.3.36", "fixes": "",
+     "distro": ""}], "hasdata": true, "fetched": "Today", "stale": false, "errors": [], "canrun": true, "sesskey": "x",
+     "actionurl": "#", "settingsurl": "#"}
+}}
+<div class="tsu-card">
+    <div class="tsu-card-head">
+        <div>
+            <h3 class="tsu-card-title">{{#str}} security_title, tool_speedup {{/str}}</h3>
+            <p class="tsu-card-sub">{{#str}} security_sub, tool_speedup {{/str}}</p>
+        </div>
+        {{#canrun}}
+        <form method="post" action="{{actionurl}}">
+            <input type="hidden" name="sesskey" value="{{sesskey}}">
+            <input type="hidden" name="action" value="refreshsecurity">
+            <button type="submit" class="tsu-btn tsu-btn-primary">{{#str}} security_checknow, tool_speedup {{/str}}</button>
+        </form>
+        {{/canrun}}
+    </div>
+    {{^enabled}}<div class="tsu-note warn">{{#str}} security_disabled, tool_speedup, {{settingsurl}} {{/str}}</div>{{/enabled}}
+    {{#enabled}}
+        {{^hasdata}}<div class="tsu-note">{{#str}} security_nodata, tool_speedup {{/str}}</div>{{/hasdata}}
+        {{#hasdata}}{{#stale}}<div class="tsu-note warn">{{#str}} security_stale, tool_speedup {{/str}}</div>{{/stale}}{{/hasdata}}
+        {{#errors.0}}<div class="tsu-note warn tsu-section">{{#str}} security_errors, tool_speedup {{/str}}<ul>{{#errors}}<li>{{text}}</li>{{/errors}}</ul></div>{{/errors.0}}
+    {{/enabled}}
+    <div class="tsu-table-wrap tsu-section">
+        <table class="tsu-table">
+            <thead><tr><th>{{#str}} col_software, tool_speedup {{/str}}</th><th>{{#str}} col_version, tool_speedup {{/str}}</th><th>{{#str}} col_status, tool_speedup {{/str}}</th><th>{{#str}} col_latest, tool_speedup {{/str}}</th><th>{{#str}} col_activesupport, tool_speedup {{/str}}</th><th>{{#str}} col_securitysupport, tool_speedup {{/str}}</th></tr></thead>
+            <tbody>
+            {{#rows}}
+            <tr>
+                <td><span class="tsu-name">{{name}}</span>{{#sapi}}<span class="tsu-meta">{{sapi}}</span>{{/sapi}}</td>
+                <td><code>{{version}}</code></td>
+                <td><span class="tsu-sev tsu-rating-{{tone}}">{{statusname}}</span>
+                    {{#fixes}}<span class="tsu-meta">{{#str}} security_fixesmissing, tool_speedup, {{fixes}} {{/str}}</span>{{/fixes}}
+                    {{#distro}}<span class="tsu-meta">{{#str}} security_distro, tool_speedup, {{distro}} {{/str}}</span>{{/distro}}</td>
+                <td>{{latest}}</td>
+                <td>{{support}}</td>
+                <td class="strong">{{eol}}</td>
+            </tr>
+            {{/rows}}
+            </tbody>
+        </table>
+    </div>
+</div>
+<div class="tsu-grid tsu-grid-2 tsu-section">
+    <div class="tsu-card">
+        <h3 class="tsu-card-title">{{#str}} security_how_title, tool_speedup {{/str}}</h3>
+        <p class="tsu-card-sub">{{#str}} security_how, tool_speedup {{/str}}</p>
+    </div>
+    <div class="tsu-card">
+        <h3 class="tsu-card-title">{{#str}} security_privacy_title, tool_speedup {{/str}}</h3>
+        <p class="tsu-card-sub">{{#str}} security_privacy, tool_speedup, {"fetched": {{#quote}}{{fetched}}{{/quote}} } {{/str}}</p>
+    </div>
+</div>

@@ -1,0 +1,73 @@
+{{!
+    This file is part of Moodle - https://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+}}
+{{!
+    @template tool_speedup/tasks
+
+    Background task run times, the ad hoc queue and failing tasks.
+
+    Example context (json):
+    {"runs": [], "hasruns": false, "queue": [], "hasqueue": false, "failing": [], "hasfailing": false, "tasklogurl": "#"}
+}}
+{{#hasfailing}}
+<div class="tsu-card tsu-note warn">
+    <strong>{{#str}} tasks_failing, tool_speedup {{/str}}</strong>
+    <ul class="tsu-list tsu-section">{{#failing}}<li><code>{{classname}}</code><span class="value tsu-tone-poor">{{faildelay}}</span></li>{{/failing}}</ul>
+</div>
+{{/hasfailing}}
+<div class="tsu-card tsu-section">
+    <div class="tsu-card-head">
+        <div><h3 class="tsu-card-title">{{#str}} tasks_title, tool_speedup {{/str}}</h3><p class="tsu-card-sub">{{#str}} tasks_sub, tool_speedup {{/str}}</p></div>
+        <a class="tsu-btn tsu-btn-sm" href="{{tasklogurl}}">{{#str}} tasklogs, tool_speedup {{/str}}</a>
+    </div>
+    {{#hasruns}}
+    <div class="tsu-table-wrap">
+        <table class="tsu-table">
+            <thead><tr><th>{{#str}} col_task, tool_speedup {{/str}}</th><th>{{#str}} col_type, tool_speedup {{/str}}</th><th class="num">{{#str}} col_runs, tool_speedup {{/str}}</th><th class="num">{{#str}} col_failures, tool_speedup {{/str}}</th><th class="num">{{#str}} col_avg, tool_speedup {{/str}}</th><th class="num">{{#str}} col_max, tool_speedup {{/str}}</th><th class="num">{{#str}} col_queries, tool_speedup {{/str}}</th><th>{{#str}} col_totaltime, tool_speedup {{/str}}</th></tr></thead>
+            <tbody>
+            {{#runs}}
+            <tr>
+                <td><code>{{classname}}</code><span class="tsu-meta">{{component}}</span></td>
+                <td>{{type}}</td>
+                <td class="num">{{runs}}</td>
+                <td class="num {{#hasfailures}}tsu-tone-poor strong{{/hasfailures}}">{{failures}}</td>
+                <td class="num">{{avg}}</td>
+                <td class="num strong">{{max}}</td>
+                <td class="num">{{queries}}</td>
+                <td><div class="tsu-bar"><span style="width: {{bar}}%"></span></div><span class="tsu-meta">{{total}}</span></td>
+            </tr>
+            {{/runs}}
+            </tbody>
+        </table>
+    </div>
+    {{/hasruns}}
+    {{^hasruns}}<div class="tsu-note">{{#str}} notasks, tool_speedup {{/str}}</div>{{/hasruns}}
+</div>
+<div class="tsu-card tsu-section">
+    <h3 class="tsu-card-title">{{#str}} queue_title, tool_speedup {{/str}}</h3>
+    <p class="tsu-card-sub">{{#str}} queue_sub, tool_speedup {{/str}}</p>
+    {{#hasqueue}}
+    <div class="tsu-table-wrap tsu-section">
+        <table class="tsu-table">
+            <thead><tr><th>{{#str}} col_task, tool_speedup {{/str}}</th><th class="num">{{#str}} col_queued, tool_speedup {{/str}}</th><th class="num">{{#str}} col_running, tool_speedup {{/str}}</th><th class="num">{{#str}} col_oldest, tool_speedup {{/str}}</th><th>{{#str}} col_faildelay, tool_speedup {{/str}}</th></tr></thead>
+            <tbody>
+            {{#queue}}<tr><td><code>{{classname}}</code></td><td class="num strong">{{queued}}</td><td class="num">{{running}}</td><td class="num">{{oldest}}</td><td>{{#failing}}<span class="tsu-tone-poor strong">{{faildelay}}</span>{{/failing}}</td></tr>{{/queue}}
+            </tbody>
+        </table>
+    </div>
+    {{/hasqueue}}
+    {{^hasqueue}}<div class="tsu-note tsu-section">{{#str}} queueempty, tool_speedup {{/str}}</div>{{/hasqueue}}
+</div>

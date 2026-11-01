@@ -1,0 +1,189 @@
+{{!
+    This file is part of Moodle - https://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+}}
+{{!
+    @template tool_speedup/plan
+
+    The guided plan: a four-step stepper and one screen for the current step. Step 4 shows one fix at a time.
+
+    Example context (json):
+    {
+        "stepof": "Step 1 of 4", "step": 1, "sesskey": "x", "actionurl": "#", "canmanage": true,
+        "stepper": [{"number": 1, "name": "Set up", "current": true, "done": false, "url": "#", "count": 0}],
+        "setup": {"done": false, "text": "Fix the item marked below.", "checkurl": "#", "canskip": false,
+            "next": {"url": "#", "label": "Next"},
+            "items": [{"key": "cron", "ok": false, "label": "Cron", "why": "Turns timings into reports.", "status": "Not yet",
+                "steps": [{"n": 1, "text": "Run cron every minute."}], "links": [], "haslinks": false}]}
+    }
+}}
+<div class="tsu-plan">
+    <ol class="tsu-stepper">
+        {{#stepper}}
+        <li class="{{#current}}current{{/current}} {{#done}}done{{/done}}">
+            <a href="{{url}}" {{#current}}aria-current="step"{{/current}}>
+                <span class="tsu-stepper-dot" aria-hidden="true">{{#done}}<svg viewBox="0 0 24 24" width="18" height="18"><path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>{{/done}}{{^done}}{{number}}{{/done}}</span>
+                <span class="tsu-stepper-name">{{name}}{{#count}} <span class="tsu-badge">{{count}}</span>{{/count}}</span>
+            </a>
+        </li>
+        {{/stepper}}
+    </ol>
+
+    <section class="tsu-stage tsu-card">
+        <p class="tsu-stage-kicker">{{stepof}}</p>
+
+        {{#setup}}
+        <h2 class="tsu-stage-title">{{#str}} plan_step1_heading, tool_speedup {{/str}}</h2>
+        <p class="tsu-stage-lead">{{text}}</p>
+        <details class="tsu-learn tsu-learn-stage"><summary>{{#str}} plan_learn, tool_speedup {{/str}}</summary><div><p>{{#str}} plan_step1_learn, tool_speedup {{/str}}</p></div></details>
+        <ul class="tsu-checklist">
+            {{#items}}
+            <li class="{{#ok}}ok{{/ok}}{{^ok}}todo{{/ok}}">
+                <div class="tsu-check-row">
+                    <span class="tsu-check-icon" aria-hidden="true">{{#ok}}<svg viewBox="0 0 24 24" width="18" height="18"><path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>{{/ok}}{{^ok}}!{{/ok}}</span>
+                    <div class="tsu-check-text"><strong>{{label}}</strong><span>{{why}}</span></div>
+                    <span class="tsu-chip-status">{{status}}</span>
+                </div>
+                {{#steps.0}}
+                <div class="tsu-howto">
+                    <h3>{{#str}} plan_howtofix, tool_speedup {{/str}}</h3>
+                    <ol>{{#steps}}<li><span>{{text}}{{#hasdetail}}<details class="tsu-learn"><summary>{{#str}} plan_showme, tool_speedup {{/str}}</summary><div>{{#detail}}{{#code}}<code>{{text}}</code>{{/code}}{{^code}}<p>{{text}}</p>{{/code}}{{/detail}}</div></details>{{/hasdetail}}</span></li>{{/steps}}</ol>
+                    {{#haslinks}}<p class="tsu-links">{{#links}}<a href="{{url}}" target="_blank" rel="noopener">{{label}}</a>{{/links}}</p>{{/haslinks}}
+                </div>
+                {{/steps.0}}
+            </li>
+            {{/items}}
+        </ul>
+        <div class="tsu-stage-actions">
+            {{^done}}
+                <a class="tsu-btn" href="{{checkurl}}">{{#str}} plan_checkagain, tool_speedup {{/str}}</a>
+                {{#canskip}}<a class="tsu-btn tsu-btn-primary" href="{{next.url}}">{{#str}} plan_skipexcimer, tool_speedup {{/str}}</a>{{/canskip}}
+            {{/done}}
+            {{#done}}<a class="tsu-btn tsu-btn-primary" href="{{next.url}}">{{next.label}}</a>{{/done}}
+        </div>
+        {{/setup}}
+
+        {{#quickcheck}}
+        <h2 class="tsu-stage-title">{{#str}} plan_step2_heading, tool_speedup {{/str}}</h2>
+        {{^hasrun}}<p class="tsu-stage-lead">{{#str}} plan_step2_todo, tool_speedup {{/str}}</p>{{/hasrun}}
+        <details class="tsu-learn tsu-learn-stage"><summary>{{#str}} plan_learn, tool_speedup {{/str}}</summary><div><p>{{#str}} plan_step2_learn, tool_speedup {{/str}}</p></div></details>
+        {{#hasrun}}
+        <p class="tsu-stage-lead">{{donetext}}</p>
+        <ul class="tsu-results">
+            {{#probes}}<li><span class="name">{{name}}</span><span class="value">{{value}}</span><span class="tsu-rate rate-{{rating}}">{{ratingname}}</span>
+                {{#hasfix}}<details class="tsu-learn tsu-result-fix"><summary>{{#str}} plan_howtofix, tool_speedup {{/str}}</summary><div><p>{{why}}</p><ol class="tsu-mini-steps">{{#steps}}<li>{{text}}{{#hasdetail}}{{#detail}}{{#code}}<code>{{text}}</code>{{/code}}{{^code}}<p>{{text}}</p>{{/code}}{{/detail}}{{/hasdetail}}</li>{{/steps}}</ol></div></details>{{/hasfix}}</li>{{/probes}}
+        </ul>
+        {{/hasrun}}
+        <div class="tsu-stage-actions">
+            {{#canmanage}}
+            <form method="post" action="{{actionurl}}">
+                <input type="hidden" name="sesskey" value="{{sesskey}}">
+                <input type="hidden" name="action" value="runquickcheck">
+                <input type="hidden" name="returnto" value="plan">
+                <button type="submit" class="tsu-btn {{^hasrun}}tsu-btn-primary tsu-btn-lg{{/hasrun}}">{{^hasrun}}{{#str}} plan_runquickcheck, tool_speedup {{/str}}{{/hasrun}}{{#hasrun}}{{#str}} plan_runagain, tool_speedup {{/str}}{{/hasrun}}</button>
+            </form>
+            {{/canmanage}}
+            {{#hasrun}}
+                <a class="tsu-btn" href="{{resultsurl}}">{{#str}} plan_viewresults, tool_speedup {{/str}}</a>
+                <a class="tsu-btn tsu-btn-primary" href="{{next.url}}">{{next.label}}</a>
+            {{/hasrun}}
+        </div>
+        {{/quickcheck}}
+
+        {{#collect}}
+        <h2 class="tsu-stage-title">{{#str}} plan_step3_heading, tool_speedup {{/str}}</h2>
+        <p class="tsu-stage-lead">{{text}}</p>
+        <details class="tsu-learn tsu-learn-stage"><summary>{{#str}} plan_learn, tool_speedup {{/str}}</summary><div><p>{{#str}} plan_step3_learn, tool_speedup {{/str}}</p></div></details>
+        <div class="tsu-progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{progress}}">
+            <span style="width: {{progress}}%"></span>
+        </div>
+        <div class="tsu-meters">
+            <div><strong>{{progress}}%</strong><span>{{hourstext}}</span></div>
+            <div><strong>{{requests}}</strong><span>{{requeststext}}</span></div>
+        </div>
+        <details class="tsu-learn"><summary>{{#str}} plan_startfresh_q, tool_speedup {{/str}}</summary><div><p>{{#str}} plan_startfresh_help, tool_speedup {{/str}}</p></div></details>
+        <div class="tsu-stage-actions">
+            {{#canmanage}}<form method="post" action="{{actionurl}}"><input type="hidden" name="sesskey" value="{{sesskey}}"><input type="hidden" name="action" value="reset"><button type="submit" class="tsu-btn">{{#str}} plan_startfresh, tool_speedup {{/str}}</button></form>{{/canmanage}}
+            <a class="tsu-btn tsu-btn-primary" href="{{next.url}}">{{next.label}}</a>
+        </div>
+        {{/collect}}
+
+        {{#fixes}}
+        {{^has}}
+        <div class="tsu-allclear">
+            <span class="tsu-check-icon big" aria-hidden="true"><svg viewBox="0 0 24 24" width="30" height="30"><path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <h2 class="tsu-stage-title">{{#str}} plan_step4_none, tool_speedup {{/str}}</h2>
+            <p class="tsu-stage-lead">{{#str}} plan_step4_none_text, tool_speedup {{/str}}</p>
+        </div>
+        {{/has}}
+        {{#has}}
+        <div class="tsu-fixbar">
+            <h2 class="tsu-stage-title">{{of}}</h2>
+            <nav class="tsu-dots" aria-label="{{#str}} plan_step4, tool_speedup {{/str}}">{{#dots}}<a href="{{url}}" class="{{#current}}current{{/current}}" {{#current}}aria-current="true"{{/current}}><span class="sr-only visually-hidden">{{n}}</span></a>{{/dots}}</nav>
+        </div>
+        <details class="tsu-learn tsu-learn-stage"><summary>{{#str}} plan_learn, tool_speedup {{/str}}</summary><div><p>{{#str}} plan_step4_learn, tool_speedup {{/str}}</p></div></details>
+        {{#early}}<p class="tsu-note">{{#str}} plan_step4_early, tool_speedup {{/str}}</p>{{/early}}
+        {{/has}}
+        {{/fixes}}
+
+        {{#fix}}
+        <article class="tsu-fix sev-{{severity}}">
+            <div class="tsu-fix-tags">
+                <span class="tsu-sev sev-{{severity}}">{{severityname}}</span>
+                <span class="tsu-tag">{{source}}</span>
+                {{#impact}}<span class="tsu-impact">{{impact}}</span>{{/impact}}
+            </div>
+            <h3 class="tsu-fix-title">{{title}}</h3>
+            {{#summary}}<p class="tsu-fix-why">{{summary}}</p>{{/summary}}
+            <div class="tsu-howto">
+                <h4>{{#str}} plan_howtofix, tool_speedup {{/str}}</h4>
+                <ol>{{#steps}}<li><span>{{text}}{{#hasdetail}}<details class="tsu-learn"><summary>{{#str}} plan_showme, tool_speedup {{/str}}</summary><div>{{#detail}}{{#code}}<code>{{text}}</code>{{/code}}{{^code}}<p>{{text}}</p>{{/code}}{{/detail}}</div></details>{{/hasdetail}}</span></li>{{/steps}}</ol>
+            </div>
+            {{#verify}}<div class="tsu-confirm"><h4>{{#str}} plan_confirm, tool_speedup {{/str}}</h4><p>{{verify}}</p></div>{{/verify}}
+            {{#hasevidence}}
+            <details class="tsu-details">
+                <summary>{{#str}} plan_evidence, tool_speedup {{/str}}</summary>
+                {{#fixtext}}<p>{{fixtext}}</p>{{/fixtext}}
+                {{#evidence.0}}<dl class="tsu-evidence">{{#evidence}}<div><dt>{{label}}</dt><dd>{{value}}</dd></div>{{/evidence}}</dl>{{/evidence.0}}
+                {{#details}}<div class="tsu-check-details">{{{details}}}</div>{{/details}}
+                {{#keep}}<p class="tsu-meta">{{#str}} plan_keep, tool_speedup {{/str}}: {{keep}}</p>{{/keep}}
+                {{#link}}<p><a class="tsu-btn tsu-btn-sm" href="{{link}}">{{#str}} viewdetails, tool_speedup {{/str}}</a></p>{{/link}}
+            </details>
+            {{/hasevidence}}
+        </article>
+        {{/fix}}
+
+        {{#fixes}}{{#has}}
+        <div class="tsu-stage-actions spread">
+            {{#prevurl}}<a class="tsu-btn" href="{{prevurl}}">{{#str}} plan_prevfix, tool_speedup {{/str}}</a>{{/prevurl}}
+            {{^prevurl}}<span></span>{{/prevurl}}
+            <div class="tsu-stage-actions">
+                {{#canmanage}}
+                <form method="post" action="{{actionurl}}">
+                    <input type="hidden" name="sesskey" value="{{sesskey}}">
+                    {{#fix.isfinding}}<input type="hidden" name="action" value="dismiss"><input type="hidden" name="id" value="{{fix.id}}"><input type="hidden" name="returnto" value="plan">{{/fix.isfinding}}
+                    {{^fix.isfinding}}<input type="hidden" name="action" value="hidefix"><input type="hidden" name="key" value="{{fix.key}}">{{/fix.isfinding}}
+                    <input type="hidden" name="fix" value="{{fixnumber}}">
+                    <button type="submit" class="tsu-btn">{{#str}} plan_markdone, tool_speedup {{/str}}</button>
+                </form>
+                {{/canmanage}}
+                {{#nexturl}}<a class="tsu-btn tsu-btn-primary" href="{{nexturl}}">{{#str}} plan_nextfix, tool_speedup {{/str}}</a>{{/nexturl}}
+            </div>
+        </div>
+        {{/has}}
+        {{#donecount}}<p class="tsu-stage-foot">{{#str}} plan_done, tool_speedup, {{donecount}} {{/str}} · <a href="{{doneurl}}">{{#str}} plan_viewdone, tool_speedup {{/str}}</a></p>{{/donecount}}
+        {{/fixes}}
+    </section>
+</div>

@@ -1,0 +1,74 @@
+{{!
+    This file is part of Moodle - https://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+}}
+{{!
+    @template tool_speedup/plugins
+
+    Plugins ranked by the time they add to requests.
+
+    Example context (json):
+    {"rows": [], "hasrows": false, "profiled": "0", "hasprofiles": false, "excimer": true, "showall": false, "toggleurl": "#",
+     "legend": []}
+}}
+<div class="tsu-card">
+    <div class="tsu-card-head">
+        <div>
+            <h3 class="tsu-card-title">{{#str}} plugins_title, tool_speedup {{/str}}</h3>
+            <p class="tsu-card-sub">{{#str}} plugins_sub, tool_speedup, {{profiled}} {{/str}}</p>
+        </div>
+        <a class="tsu-btn tsu-btn-sm" href="{{toggleurl}}">{{#showall}}{{#str}} showaddons, tool_speedup {{/str}}{{/showall}}{{^showall}}{{#str}} showall, tool_speedup {{/str}}{{/showall}}</a>
+    </div>
+    {{^excimer}}<div class="tsu-note warn">{{#str}} noexcimer, tool_speedup {{/str}}</div>{{/excimer}}
+    {{#hasrows}}
+    {{> tool_speedup/legend }}
+    <div class="tsu-table-wrap tsu-section">
+        <table class="tsu-table">
+            <thead>
+                <tr>
+                    <th>{{#str}} col_plugin, tool_speedup {{/str}}</th>
+                    <th class="num">{{#str}} col_perrequest, tool_speedup {{/str}}</th>
+                    <th><span class="sr-only visually-hidden">{{#str}} col_rating, tool_speedup {{/str}}</span></th>
+                    <th class="num">{{#str}} col_whenused, tool_speedup {{/str}}</th>
+                    <th class="num">{{#str}} col_presence, tool_speedup {{/str}}</th>
+                    <th class="num">{{#str}} col_sitetime, tool_speedup {{/str}}</th>
+                    <th>{{#str}} col_split, tool_speedup {{/str}}</th>
+                    <th>{{#str}} col_entry, tool_speedup {{/str}}</th>
+                </tr>
+            </thead>
+            <tbody>
+            {{#rows}}
+                <tr>
+                    <td><a class="tsu-name" href="{{url}}">{{name}}</a>
+                        <span class="tsu-meta">{{component}} {{#standard}}<span class="tsu-tag tsu-tag-std">{{#str}} tag_standard, tool_speedup {{/str}}</span>{{/standard}}{{^standard}}<span class="tsu-tag tsu-tag-addon">{{#str}} tag_addon, tool_speedup {{/str}}</span>{{/standard}}</span></td>
+                    <td class="num strong">{{perrequest}}</td>
+                    <td><div class="tsu-bar"><span style="width: {{bar}}%"></span></div></td>
+                    <td class="num">{{whenused}}</td>
+                    <td class="num">{{presence}}</td>
+                    <td class="num">{{share}}</td>
+                    <td><div class="tsu-stack">{{#segments}}<span class="tsu-res-{{resource}}" style="width: {{width}}%" title="{{label}}"></span>{{/segments}}</div></td>
+                    <td>{{#entry}}<code>{{entry}}</code>{{/entry}}</td>
+                </tr>
+            {{/rows}}
+            </tbody>
+        </table>
+    </div>
+    {{/hasrows}}
+    {{^hasrows}}{{#excimer}}<div class="tsu-note">{{#str}} noplugins, tool_speedup {{/str}}</div>{{/excimer}}{{/hasrows}}
+</div>
+<div class="tsu-card tsu-section">
+    <h3 class="tsu-card-title">{{#str}} howattribution_title, tool_speedup {{/str}}</h3>
+    <p class="tsu-card-sub">{{#str}} howattribution, tool_speedup {{/str}}</p>
+</div>

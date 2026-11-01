@@ -1,0 +1,95 @@
+{{!
+    This file is part of Moodle - https://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+}}
+{{!
+    @template tool_speedup/quickcheck
+
+    Quick Check: safe, bounded infrastructure measurements with history.
+
+    Example context (json):
+    {"canrun": true, "sesskey": "x", "actionurl": "#", "haslatest": false, "probes": [], "environment": [], "history": [],
+     "hashistory": false, "headers": [], "busy": false}
+}}
+<div class="tsu-card">
+    <div class="tsu-card-head">
+        <div>
+            <h3 class="tsu-card-title">{{#str}} qc_title, tool_speedup {{/str}}</h3>
+            <p class="tsu-card-sub">{{#str}} qc_intro, tool_speedup {{/str}}</p>
+        </div>
+        {{#canrun}}
+        <form method="post" action="{{actionurl}}">
+            <input type="hidden" name="sesskey" value="{{sesskey}}">
+            <input type="hidden" name="action" value="runquickcheck">
+            <button type="submit" class="tsu-btn tsu-btn-primary">{{#str}} runquickcheck, tool_speedup {{/str}}</button>
+        </form>
+        {{/canrun}}
+    </div>
+    {{#busy}}<div class="tsu-note warn">{{#str}} qc_busy, tool_speedup {{/str}}</div>{{/busy}}
+    <div class="tsu-note">{{#str}} qc_safety, tool_speedup {{/str}}</div>
+</div>
+
+{{#haslatest}}
+<p class="tsu-card-sub tsu-section">{{#str}} qc_latest, tool_speedup, {"time": {{#quote}}{{latesttime}}{{/quote}}, "duration": {{#quote}}{{duration}}{{/quote}} } {{/str}}</p>
+<div class="tsu-grid tsu-grid-2 tsu-section">
+    {{#probes}}
+    <div class="tsu-card tsu-kpi tsu-lift tone-{{rating}}">
+        <div class="tsu-card-head">
+            <div><div class="tsu-kpi-label">{{name}}</div><p class="tsu-card-sub">{{desc}}</p></div>
+            <span class="tsu-sev tsu-rating-{{rating}}">{{ratingname}}</span>
+        </div>
+        <div class="tsu-grid tsu-grid-kpi">
+            <div><div class="tsu-kpi-label">{{#str}} typical, tool_speedup {{/str}}</div><div class="tsu-kpi-value">{{median}}</div></div>
+            <div><div class="tsu-kpi-label">{{#str}} slowest5, tool_speedup {{/str}}</div><div class="tsu-kpi-value">{{p95}}</div></div>
+        </div>
+        {{#details.0}}<ul class="tsu-list tsu-section">{{#details}}<li><span class="label">{{.}}</span></li>{{/details}}</ul>{{/details.0}}
+        {{#hashops}}
+        <div class="tsu-table-wrap tsu-section">
+            <table class="tsu-table">
+                <thead><tr><th>{{#str}} col_hop, tool_speedup {{/str}}</th><th class="num">{{#str}} col_status, tool_speedup {{/str}}</th><th class="num">{{#str}} col_ttfb, tool_speedup {{/str}}</th><th class="num">{{#str}} col_size, tool_speedup {{/str}}</th></tr></thead>
+                <tbody>{{#hops}}<tr><td><code>{{host}}{{path}}</code></td><td class="num">{{status}}</td><td class="num">{{ttfb}}</td><td class="num">{{bytes}}</td></tr>{{/hops}}</tbody>
+            </table>
+        </div>
+        {{/hashops}}
+        {{#thresholds}}<p class="tsu-kpi-hint">{{thresholds}}</p>{{/thresholds}}
+        {{#hasfix}}
+        <div class="tsu-howto">
+            <h4>{{#str}} plan_howtofix, tool_speedup {{/str}}</h4>
+            <p class="tsu-meta">{{why}}</p>
+            <ol>{{#steps}}<li><span>{{text}}{{#hasdetail}}<details class="tsu-learn"><summary>{{#str}} plan_showme, tool_speedup {{/str}}</summary><div>{{#detail}}{{#code}}<code>{{text}}</code>{{/code}}{{^code}}<p>{{text}}</p>{{/code}}{{/detail}}</div></details>{{/hasdetail}}</span></li>{{/steps}}</ol>
+        </div>
+        {{/hasfix}}
+    </div>
+    {{/probes}}
+</div>
+<div class="tsu-grid tsu-grid-2 tsu-section">
+    <div class="tsu-card">
+        <h3 class="tsu-card-title">{{#str}} env_title, tool_speedup {{/str}}</h3>
+        <ul class="tsu-list tsu-section">{{#environment}}<li><span class="label">{{label}}</span><span class="value {{#ok}}ok{{/ok}}{{#bad}}bad{{/bad}}">{{value}}</span></li>{{/environment}}</ul>
+    </div>
+    {{#hashistory}}
+    <div class="tsu-card">
+        <h3 class="tsu-card-title">{{#str}} qc_history, tool_speedup {{/str}}</h3>
+        <div class="tsu-table-wrap tsu-section">
+            <table class="tsu-table">
+                <thead><tr><th>{{#str}} col_time, tool_speedup {{/str}}</th>{{#headers}}<th class="num">{{name}}</th>{{/headers}}</tr></thead>
+                <tbody>{{#history}}<tr><td>{{time}}</td>{{#cells}}<td class="num tsu-tone-{{rating}}">{{value}}</td>{{/cells}}</tr>{{/history}}</tbody>
+            </table>
+        </div>
+    </div>
+    {{/hashistory}}
+</div>
+{{/haslatest}}
+{{^haslatest}}<div class="tsu-card tsu-section tsu-empty"><h3>{{#str}} qc_none, tool_speedup {{/str}}</h3><p>{{#str}} qc_none_text, tool_speedup {{/str}}</p></div>{{/haslatest}}

@@ -1,0 +1,80 @@
+{{!
+    This file is part of Moodle - https://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+}}
+{{!
+    @template tool_speedup/shell
+
+    Page frame for every Speed Up report: brand header, LMS Labs banner, navigation and content.
+
+    Example context (json):
+    {
+        "logourl": "https://example.com/logo.png",
+        "status": {"class": "on", "text": "Recording"},
+        "excimer": {"class": "on", "text": "Excimer on", "title": "Plugin names available"},
+        "settingsurl": "#", "isplan": false, "planurl": "#", "reportsurl": "#",
+        "tabs": [{"name": "Overview", "url": "#", "active": true, "key": "overview"}],
+        "showperiods": true,
+        "periods": [{"name": "7 days", "url": "#", "active": true}],
+        "banner": null,
+        "content": "<p>Report</p>"
+    }
+}}
+<div class="tsu" id="tool-speedup">
+    <header class="tsu-hero">
+        <div class="tsu-brand">
+            <div class="tsu-mark" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none"><path d="M13.2 2.5 4.8 13.4c-.4.5 0 1.2.6 1.2h5.3l-1.1 6.7c-.1.7.8 1.1 1.2.5l8.4-10.9c.4-.5 0-1.2-.6-1.2h-5.3l1.1-6.7c.1-.7-.8-1.1-1.2-.5Z" fill="#fff"/></svg>
+            </div>
+            <div>
+                <h2 class="tsu-title">{{#str}} pluginname, tool_speedup {{/str}}</h2>
+                <div class="tsu-byline">
+                    <span>{{#str}} broughtby, tool_speedup {{/str}}</span>
+                    <img src="{{logourl}}" alt="{{#str}} lmslabs, tool_speedup {{/str}}">
+                </div>
+            </div>
+        </div>
+        <div class="tsu-hero-actions">
+            <span class="tsu-pill {{status.class}}"><span class="tsu-dot" aria-hidden="true"></span>{{status.text}}</span>
+            {{#excimer}}{{#url}}<a class="tsu-pill {{class}}" href="{{url}}" title="{{title}}"><span class="tsu-dot" aria-hidden="true"></span>{{text}}</a>{{/url}}{{^url}}<span class="tsu-pill {{class}}" title="{{title}}"><span class="tsu-dot" aria-hidden="true"></span>{{text}}</span>{{/url}}{{/excimer}}
+            {{#isplan}}<a class="tsu-btn tsu-btn-sm" href="{{reportsurl}}">{{#str}} plan_reports, tool_speedup {{/str}}</a>{{/isplan}}
+            <a class="tsu-btn tsu-btn-sm" href="{{settingsurl}}">{{#str}} settings {{/str}}</a>
+        </div>
+    </header>
+
+    {{#banner}}{{> tool_speedup/promo }}{{/banner}}
+
+    {{^isplan}}
+    <nav class="tsu-nav" aria-label="{{#str}} pluginname, tool_speedup {{/str}}">
+        <a class="tsu-back" href="{{planurl}}"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>{{#str}} plan_backtoplan, tool_speedup {{/str}}</a>
+        <ul class="tsu-tabs">
+            {{#tabs}}
+            <li><a href="{{url}}" class="{{#active}}active{{/active}}" {{#active}}aria-current="page"{{/active}}>{{name}}{{#badge}} <span class="tsu-badge">{{badge}}</span>{{/badge}}</a></li>
+            {{/tabs}}
+        </ul>
+        {{#showperiods}}
+        <div class="tsu-segment" role="group" aria-label="{{#str}} period, tool_speedup {{/str}}">
+            {{#periods}}<a href="{{url}}" class="{{#active}}active{{/active}}" {{#active}}aria-current="true"{{/active}}>{{name}}</a>{{/periods}}
+        </div>
+        {{/showperiods}}
+    </nav>
+    {{/isplan}}
+
+    <main>
+        {{{content}}}
+    </main>
+
+    <p class="tsu-footnote">{{#str}} footnote, tool_speedup {{/str}}</p>
+</div>

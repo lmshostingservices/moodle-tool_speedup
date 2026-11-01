@@ -1,0 +1,82 @@
+{{!
+    This file is part of Moodle - https://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+}}
+{{!
+    @template tool_speedup/route
+
+    One page: response time distribution, components that own its time and slowest requests.
+
+    Example context (json):
+    {"found": false, "backurl": "#"}
+}}
+<p><a class="tsu-btn tsu-btn-sm" href="{{backurl}}">← {{#str}} backtopages, tool_speedup {{/str}}</a></p>
+{{^found}}<div class="tsu-card tsu-note">{{#str}} nodata, tool_speedup {{/str}}</div>{{/found}}
+{{#found}}
+<div class="tsu-card tsu-section">
+    <h3 class="tsu-card-title tsu-route">{{route}}</h3>
+</div>
+<div class="tsu-section">{{> tool_speedup/kpis }}</div>
+<div class="tsu-grid tsu-grid-2 tsu-section">
+    <div class="tsu-card">
+        <h3 class="tsu-card-title">{{#str}} distribution_title, tool_speedup {{/str}}</h3>
+        <p class="tsu-card-sub">{{#str}} distribution_sub, tool_speedup {{/str}}</p>
+        <div class="tsu-hist">
+            {{#histogram}}<div class="tsu-hist-col tone-{{tone}}" title="{{label}}: {{count}}"><div class="tsu-hist-bar" style="height: {{height}}%"></div><div class="tsu-hist-label">{{label}}</div></div>{{/histogram}}
+        </div>
+    </div>
+    <div class="tsu-card">
+        <h3 class="tsu-card-title">{{#str}} route_owners, tool_speedup {{/str}}</h3>
+        <p class="tsu-card-sub">{{#str}} route_owners_sub, tool_speedup, {{profiled}} {{/str}}</p>
+        {{#hascomponents}}
+        <div class="tsu-table-wrap tsu-section">
+            <table class="tsu-table">
+                <thead><tr><th>{{#str}} col_component, tool_speedup {{/str}}</th><th class="num">{{#str}} col_perrequest, tool_speedup {{/str}}</th><th class="num">{{#str}} col_pageshare, tool_speedup {{/str}}</th><th class="num">{{#str}} resource_db, tool_speedup {{/str}}</th><th class="num">{{#str}} resource_http, tool_speedup {{/str}}</th></tr></thead>
+                <tbody>
+                {{#components}}
+                <tr>
+                    <td>{{#url}}<a class="tsu-name" href="{{url}}">{{name}}</a>{{/url}}{{^url}}<span class="tsu-name">{{name}}</span>{{/url}}
+                        {{^iscore}}{{^standard}}<span class="tsu-tag tsu-tag-addon">{{#str}} tag_addon, tool_speedup {{/str}}</span>{{/standard}}{{/iscore}}
+                        <div class="tsu-bar tsu-section"><span style="width: {{bar}}%"></span></div></td>
+                    <td class="num strong">{{perrequest}}</td><td class="num">{{share}}</td><td class="num">{{db}}</td><td class="num">{{http}}</td>
+                </tr>
+                {{/components}}
+                </tbody>
+            </table>
+        </div>
+        {{/hascomponents}}
+        {{^hascomponents}}<div class="tsu-note tsu-section">{{#str}} noprofiles, tool_speedup {{/str}}</div>{{/hascomponents}}
+    </div>
+</div>
+{{#chart}}<div class="tsu-card tsu-section"><h3 class="tsu-card-title">{{#str}} trend_title, tool_speedup {{/str}}</h3>{{{chart}}}</div>{{/chart}}
+<div class="tsu-card tsu-section">
+    <h3 class="tsu-card-title">{{#str}} slowest_title, tool_speedup {{/str}}</h3>
+    <p class="tsu-card-sub">{{#str}} slowest_sub, tool_speedup {{/str}}</p>
+    {{#hassamples}}
+    <div class="tsu-table-wrap tsu-section">
+        <table class="tsu-table">
+            <thead><tr><th>{{#str}} col_time, tool_speedup {{/str}}</th><th class="num">{{#str}} col_duration, tool_speedup {{/str}}</th><th class="num">{{#str}} col_db, tool_speedup {{/str}}</th><th class="num">{{#str}} col_sesswait, tool_speedup {{/str}}</th><th class="num">{{#str}} col_memory, tool_speedup {{/str}}</th><th>{{#str}} col_group, tool_speedup {{/str}}</th><th class="num">{{#str}} col_status, tool_speedup {{/str}}</th><th><span class="sr-only visually-hidden">{{#str}} col_callstack, tool_speedup {{/str}}</span></th></tr></thead>
+            <tbody>
+            {{#samples}}
+            <tr><td>{{time}}</td><td class="num strong tsu-tone-{{tone}}">{{wall}}</td><td class="num">{{db}}</td><td class="num">{{sesswait}}</td><td class="num">{{memory}}</td><td>{{group}}</td><td class="num">{{status}}</td>
+                <td>{{#profileurl}}<a class="tsu-btn tsu-btn-sm" href="{{profileurl}}">{{#str}} viewprofile, tool_speedup {{/str}}</a>{{/profileurl}}</td></tr>
+            {{/samples}}
+            </tbody>
+        </table>
+    </div>
+    {{/hassamples}}
+    {{^hassamples}}<div class="tsu-note tsu-section">{{#str}} nosamples, tool_speedup {{/str}}</div>{{/hassamples}}
+</div>
+{{/found}}

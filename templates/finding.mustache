@@ -1,0 +1,76 @@
+{{!
+    This file is part of Moodle - https://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+}}
+{{!
+    @template tool_speedup/finding
+
+    One finding card with its evidence and advice.
+
+    Example context (json):
+    {
+        "id": 1, "severity": "warning", "severityname": "Warning", "grade": "strong", "gradename": "Strongly supported",
+        "title": "A plugin adds 120 ms", "summary": "Summary", "fix": "Fix", "keep": "Keep", "verify": "Verify",
+        "impact": "1.2 user-hours per day", "evidence": [{"label": "Requests", "value": "300"}], "link": "#",
+        "since": "1 Nov", "canmanage": true, "isopen": true, "isdismissed": false, "sesskey": "x", "actionurl": "#"
+    }
+}}
+<article class="tsu-card tsu-finding tsu-lift sev-{{severity}}">
+    <div class="tsu-finding-rail" aria-hidden="true"></div>
+    <div class="tsu-finding-body">
+        <div class="tsu-finding-top">
+            <span class="tsu-sev sev-{{severity}}">{{severityname}}</span>
+            <span class="tsu-grade grade-{{grade}}" title="{{#str}} evidencegrade, tool_speedup {{/str}}">{{gradename}}</span>
+            {{#impact}}<span class="tsu-impact">{{impact}}</span>{{/impact}}
+        </div>
+        <h3 class="tsu-finding-title">{{title}}</h3>
+        <p class="tsu-finding-summary">{{summary}}</p>
+        <details class="tsu-details">
+            <summary>{{#str}} evidenceandfix, tool_speedup {{/str}}</summary>
+            {{#evidence.0}}
+            <dl class="tsu-evidence">
+                {{#evidence}}<div><dt>{{label}}</dt><dd>{{value}}</dd></div>{{/evidence}}
+            </dl>
+            {{/evidence.0}}
+            <div class="tsu-advice">
+                {{#fix}}<div class="fix"><h4>{{#str}} advice_fix, tool_speedup {{/str}}</h4>{{fix}}</div>{{/fix}}
+                {{#keep}}<div class="keep"><h4>{{#str}} advice_keep, tool_speedup {{/str}}</h4>{{keep}}</div>{{/keep}}
+                {{#verify}}<div class="verify"><h4>{{#str}} advice_verify, tool_speedup {{/str}}</h4>{{verify}}</div>{{/verify}}
+            </div>
+        </details>
+        <div class="tsu-finding-actions">
+            {{#link}}<a class="tsu-btn tsu-btn-sm" href="{{link}}">{{#str}} viewdetails, tool_speedup {{/str}}</a>{{/link}}
+            {{#canmanage}}
+                {{#isopen}}
+                <form method="post" action="{{actionurl}}">
+                    <input type="hidden" name="sesskey" value="{{sesskey}}">
+                    <input type="hidden" name="action" value="dismiss">
+                    <input type="hidden" name="id" value="{{id}}">
+                    <button type="submit" class="tsu-btn tsu-btn-sm">{{#str}} dismiss, tool_speedup {{/str}}</button>
+                </form>
+                {{/isopen}}
+                {{#isdismissed}}
+                <form method="post" action="{{actionurl}}">
+                    <input type="hidden" name="sesskey" value="{{sesskey}}">
+                    <input type="hidden" name="action" value="restore">
+                    <input type="hidden" name="id" value="{{id}}">
+                    <button type="submit" class="tsu-btn tsu-btn-sm">{{#str}} restore, tool_speedup {{/str}}</button>
+                </form>
+                {{/isdismissed}}
+            {{/canmanage}}
+            <span class="tsu-meta">{{#str}} foundon, tool_speedup, {{since}} {{/str}}</span>
+        </div>
+    </div>
+</article>

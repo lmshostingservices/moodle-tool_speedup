@@ -1,0 +1,2538 @@
+/* Speed Up by LMS Labs. Every rule is scoped to .tsu so no other Moodle page is affected. */
+
+.tsu {
+    --tsu-accent: #c5067d;
+    --tsu-accent-dark: #9b0462;
+    --tsu-accent-soft: #fdf0f7;
+    --tsu-accent-ring: rgba(197, 6, 125, .18);
+    --tsu-purple: #7f10f9;
+    --tsu-ink: #0f172a;
+    --tsu-ink-2: #334155;
+    --tsu-muted: #64748b;
+    --tsu-faint: #94a3b8;
+    --tsu-line: #ebe8f2;
+    --tsu-line-2: #f2f0f7;
+    --tsu-bg: #f8f7fc;
+    --tsu-card: #fff;
+    --tsu-good: #15803d;
+    --tsu-good-soft: #ecfdf3;
+    --tsu-fair: #b45309;
+    --tsu-fair-soft: #fff7ed;
+    --tsu-poor: #c81e1e;
+    --tsu-poor-soft: #fef2f2;
+    --tsu-radius: 16px;
+    --tsu-radius-sm: 10px;
+    --tsu-shadow: 0 1px 2px rgba(15, 23, 42, .04), 0 10px 30px -18px rgba(15, 23, 42, .22);
+    --tsu-shadow-hover: 0 2px 4px rgba(15, 23, 42, .05), 0 22px 44px -22px rgba(76, 29, 149, .32);
+    color: var(--tsu-ink);
+    font-feature-settings: "tnum" 1;
+    margin: 0 0 2rem;
+}
+
+.tsu *,
+.tsu *::before,
+.tsu *::after {
+    box-sizing: border-box;
+}
+
+.tsu a {
+    color: var(--tsu-accent);
+}
+
+.tsu a:hover,
+.tsu a:focus {
+    color: var(--tsu-accent-dark);
+}
+
+.tsu code {
+    color: var(--tsu-ink-2);
+    background: var(--tsu-line-2);
+    border-radius: 6px;
+    padding: .1rem .35rem;
+    font-size: .8rem;
+    word-break: break-word;
+}
+
+/* Brand header. */
+.tsu-hero {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.25rem;
+    flex-wrap: wrap;
+    padding: 1.25rem 1.5rem;
+    background:
+        radial-gradient(1200px 200px at 0% 0%, rgba(197, 6, 125, .07), transparent 60%),
+        radial-gradient(900px 200px at 100% 0%, rgba(127, 16, 249, .07), transparent 60%),
+        var(--tsu-card);
+    border: 1px solid var(--tsu-line);
+    border-radius: 20px;
+    box-shadow: var(--tsu-shadow);
+}
+
+.tsu-brand {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    min-width: 0;
+}
+
+.tsu-mark {
+    flex: 0 0 auto;
+    width: 52px;
+    height: 52px;
+    border-radius: 15px;
+    display: grid;
+    place-items: center;
+    background: linear-gradient(135deg, #e0158f 0%, var(--tsu-accent) 45%, var(--tsu-purple) 100%);
+    box-shadow: 0 10px 24px -10px rgba(197, 6, 125, .65), inset 0 1px 0 rgba(255, 255, 255, .35);
+}
+
+.tsu-mark svg {
+    width: 28px;
+    height: 28px;
+}
+
+.tsu-title {
+    margin: 0;
+    font-size: 1.6rem;
+    font-weight: 800;
+    letter-spacing: -.02em;
+    line-height: 1.1;
+    color: var(--tsu-ink);
+}
+
+.tsu-byline {
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+    margin-top: .3rem;
+    color: var(--tsu-muted);
+    font-size: .875rem;
+}
+
+.tsu-byline img {
+    height: 22px;
+    width: auto;
+}
+
+.tsu-hero-actions {
+    display: flex;
+    align-items: center;
+    gap: .6rem;
+    flex-wrap: wrap;
+}
+
+.tsu-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: .45rem;
+    padding: .38rem .8rem;
+    border-radius: 999px;
+    font-size: .8rem;
+    font-weight: 700;
+    border: 1px solid var(--tsu-line);
+    background: #fff;
+    color: var(--tsu-ink-2);
+    white-space: nowrap;
+}
+
+.tsu-pill .tsu-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--tsu-faint);
+}
+
+.tsu-pill.on .tsu-dot {
+    background: #22c55e;
+    box-shadow: 0 0 0 4px rgba(34, 197, 94, .18);
+    animation: tsu-pulse 2.4s ease-in-out infinite;
+}
+
+.tsu-pill.warn .tsu-dot {
+    background: #f59e0b;
+    box-shadow: 0 0 0 4px rgba(245, 158, 11, .18);
+}
+
+@keyframes tsu-pulse {
+    50% {
+        box-shadow: 0 0 0 7px rgba(34, 197, 94, .06);
+    }
+}
+
+.tsu-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: .45rem;
+    padding: .55rem 1rem;
+    border-radius: 12px;
+    font-weight: 700;
+    font-size: .875rem;
+    line-height: 1.2;
+    border: 1px solid var(--tsu-line);
+    background: #fff;
+    color: var(--tsu-ink-2);
+    text-decoration: none;
+    cursor: pointer;
+    transition: transform .15s ease, box-shadow .15s ease, background-color .15s ease, border-color .15s ease;
+}
+
+.tsu a.tsu-btn {
+    color: var(--tsu-ink-2);
+}
+
+.tsu-btn:hover,
+.tsu-btn:focus {
+    transform: translateY(-1px);
+    border-color: #ddd8ea;
+    box-shadow: 0 8px 18px -12px rgba(15, 23, 42, .35);
+    text-decoration: none;
+}
+
+.tsu-btn:focus-visible {
+    outline: 3px solid var(--tsu-accent-ring);
+    outline-offset: 2px;
+}
+
+.tsu-btn-primary,
+.tsu a.tsu-btn-primary {
+    color: #fff;
+    border-color: transparent;
+    background: linear-gradient(135deg, #d4128d, var(--tsu-accent) 60%, #a5047a);
+    box-shadow: 0 10px 22px -12px rgba(197, 6, 125, .8);
+}
+
+.tsu-btn-primary:hover,
+.tsu-btn-primary:focus,
+.tsu a.tsu-btn-primary:hover {
+    color: #fff;
+    border-color: transparent;
+    box-shadow: 0 14px 28px -12px rgba(197, 6, 125, .85);
+}
+
+.tsu-btn-sm {
+    padding: .35rem .7rem;
+    font-size: .8rem;
+    border-radius: 10px;
+}
+
+/* Navigation. */
+.tsu-nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: .75rem;
+    flex-wrap: wrap;
+    margin: 1.25rem 0;
+}
+
+.tsu-tabs {
+    display: flex;
+    gap: .25rem;
+    padding: .3rem;
+    background: #fff;
+    border: 1px solid var(--tsu-line);
+    border-radius: 14px;
+    box-shadow: var(--tsu-shadow);
+    flex-wrap: wrap;
+    margin: 0;
+    list-style: none;
+}
+
+.tsu-tabs a {
+    display: inline-flex;
+    align-items: center;
+    gap: .4rem;
+    padding: .5rem .95rem;
+    border-radius: 10px;
+    color: var(--tsu-ink-2);
+    font-weight: 650;
+    font-size: .9rem;
+    text-decoration: none;
+    transition: background-color .15s ease, color .15s ease;
+}
+
+.tsu-tabs a:hover,
+.tsu-tabs a:focus {
+    background: var(--tsu-accent-soft);
+    color: var(--tsu-accent-dark);
+    text-decoration: none;
+}
+
+.tsu-tabs a.active,
+.tsu-tabs a.active:hover {
+    color: #fff;
+    background: linear-gradient(135deg, #d4128d, var(--tsu-accent));
+    box-shadow: 0 8px 18px -10px rgba(197, 6, 125, .9);
+}
+
+.tsu-badge {
+    display: inline-grid;
+    place-items: center;
+    min-width: 20px;
+    height: 20px;
+    padding: 0 6px;
+    border-radius: 999px;
+    font-size: .7rem;
+    font-weight: 800;
+    background: var(--tsu-accent);
+    color: #fff;
+}
+
+.tsu-tabs a.active .tsu-badge {
+    background: #fff;
+    color: var(--tsu-accent);
+}
+
+.tsu-segment {
+    display: inline-flex;
+    padding: .25rem;
+    border-radius: 12px;
+    background: #efedf5;
+    gap: .2rem;
+}
+
+.tsu-segment a {
+    padding: .35rem .75rem;
+    border-radius: 9px;
+    font-size: .8rem;
+    font-weight: 700;
+    color: var(--tsu-muted);
+    text-decoration: none;
+}
+
+.tsu-segment a:hover {
+    color: var(--tsu-ink);
+    text-decoration: none;
+}
+
+.tsu-segment a.active {
+    background: #fff;
+    color: var(--tsu-ink);
+    box-shadow: 0 2px 6px rgba(15, 23, 42, .1);
+}
+
+/* Cards and grids. */
+.tsu-grid {
+    display: grid;
+    gap: 1rem;
+}
+
+.tsu-grid-kpi {
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+}
+
+.tsu-grid-2 {
+    grid-template-columns: repeat(auto-fit, minmax(420px, 1fr));
+}
+
+.tsu-grid-main {
+    grid-template-columns: minmax(0, 2fr) minmax(280px, 1fr);
+}
+
+@media (max-width: 1100px) {
+    .tsu-grid-main {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 560px) {
+    .tsu-grid-2 {
+        grid-template-columns: 1fr;
+    }
+}
+
+.tsu-card {
+    position: relative;
+    background: var(--tsu-card);
+    border: 1px solid var(--tsu-line);
+    border-radius: var(--tsu-radius);
+    box-shadow: var(--tsu-shadow);
+    padding: 1.25rem 1.35rem;
+    transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+    min-width: 0;
+}
+
+.tsu-card.tsu-lift:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--tsu-shadow-hover);
+    border-color: #e2dcef;
+}
+
+.tsu-card-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: .9rem;
+    flex-wrap: wrap;
+}
+
+.tsu-card-title {
+    margin: 0;
+    font-size: 1.05rem;
+    font-weight: 750;
+    letter-spacing: -.01em;
+    color: var(--tsu-ink);
+}
+
+.tsu-card-sub {
+    margin: .2rem 0 0;
+    color: var(--tsu-muted);
+    font-size: .85rem;
+}
+
+.tsu-section {
+    margin-top: 1rem;
+}
+
+.tsu-kpi {
+    overflow: hidden;
+}
+
+.tsu-kpi::after {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 3px;
+    background: var(--tsu-faint);
+    opacity: .5;
+}
+
+.tsu-kpi.tone-good::after {
+    background: #22c55e;
+    opacity: 1;
+}
+
+.tsu-kpi.tone-fair::after {
+    background: #f59e0b;
+    opacity: 1;
+}
+
+.tsu-kpi.tone-poor::after {
+    background: #ef4444;
+    opacity: 1;
+}
+
+.tsu-kpi.tone-brand::after {
+    background: linear-gradient(90deg, var(--tsu-accent), var(--tsu-purple));
+    opacity: 1;
+}
+
+.tsu-kpi-label {
+    color: var(--tsu-muted);
+    font-size: .78rem;
+    font-weight: 700;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+}
+
+.tsu-kpi-value {
+    margin-top: .35rem;
+    font-size: 1.75rem;
+    font-weight: 800;
+    letter-spacing: -.02em;
+    color: var(--tsu-ink);
+    line-height: 1.15;
+}
+
+.tsu-kpi-hint {
+    margin-top: .3rem;
+    color: var(--tsu-faint);
+    font-size: .78rem;
+}
+
+/* Tables. */
+.tsu-table-wrap {
+    overflow-x: auto;
+    margin: 0 -1.35rem -1.25rem;
+    border-top: 1px solid var(--tsu-line-2);
+}
+
+.tsu-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    font-size: .875rem;
+    margin: 0;
+}
+
+.tsu-table th {
+    position: sticky;
+    top: 0;
+    background: #fbfafe;
+    color: var(--tsu-muted);
+    font-size: .72rem;
+    font-weight: 800;
+    letter-spacing: .05em;
+    text-transform: uppercase;
+    text-align: left;
+    padding: .7rem 1rem;
+    border-bottom: 1px solid var(--tsu-line);
+    white-space: nowrap;
+}
+
+.tsu-table td {
+    padding: .75rem 1rem;
+    border-bottom: 1px solid var(--tsu-line-2);
+    vertical-align: middle;
+    color: var(--tsu-ink-2);
+}
+
+.tsu-table tbody tr {
+    transition: background-color .12s ease;
+}
+
+.tsu-table tbody tr:hover {
+    background: #fcf7fb;
+}
+
+.tsu-table tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+.tsu-table .num {
+    text-align: right;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+}
+
+.tsu-table .strong {
+    font-weight: 750;
+    color: var(--tsu-ink);
+}
+
+.tsu-name {
+    font-weight: 700;
+    color: var(--tsu-ink);
+    text-decoration: none;
+}
+
+.tsu-name:hover {
+    text-decoration: underline;
+}
+
+.tsu-meta {
+    display: block;
+    color: var(--tsu-faint);
+    font-size: .76rem;
+    margin-top: .1rem;
+}
+
+.tsu-route {
+    font-family: SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: .82rem;
+    font-weight: 600;
+    color: var(--tsu-ink);
+    word-break: break-all;
+}
+
+.tsu-bar {
+    position: relative;
+    height: 8px;
+    min-width: 90px;
+    border-radius: 999px;
+    background: #f1eef7;
+    overflow: hidden;
+}
+
+.tsu-bar > span {
+    position: absolute;
+    inset: 0 auto 0 0;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #e2479f, var(--tsu-accent));
+}
+
+.tsu-stack {
+    display: flex;
+    height: 10px;
+    min-width: 140px;
+    border-radius: 999px;
+    overflow: hidden;
+    background: #f1eef7;
+}
+
+.tsu-stack > span {
+    display: block;
+    height: 100%;
+}
+
+.tsu-res-db {
+    background: #6366f1;
+}
+
+.tsu-res-http {
+    background: #f59e0b;
+}
+
+.tsu-res-cache {
+    background: #06b6d4;
+}
+
+.tsu-res-file {
+    background: #84cc16;
+}
+
+.tsu-res-sess {
+    background: #a855f7;
+}
+
+.tsu-res-cpu {
+    background: #94a3b8;
+}
+
+.tsu-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .9rem;
+    font-size: .78rem;
+    color: var(--tsu-muted);
+}
+
+.tsu-legend span {
+    display: inline-flex;
+    align-items: center;
+    gap: .35rem;
+}
+
+.tsu-legend i {
+    width: 10px;
+    height: 10px;
+    border-radius: 3px;
+    display: inline-block;
+}
+
+.tsu-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: .3rem;
+    padding: .15rem .5rem;
+    border-radius: 999px;
+    font-size: .7rem;
+    font-weight: 800;
+    letter-spacing: .02em;
+    white-space: nowrap;
+    border: 1px solid transparent;
+}
+
+.tsu-tag-addon {
+    color: var(--tsu-accent-dark);
+    background: var(--tsu-accent-soft);
+    border-color: #f8d6ea;
+}
+
+.tsu-tag-std {
+    color: var(--tsu-muted);
+    background: #f1f5f9;
+}
+
+.tsu-tone-good {
+    color: var(--tsu-good);
+}
+
+.tsu-tone-fair {
+    color: var(--tsu-fair);
+}
+
+.tsu-tone-poor {
+    color: var(--tsu-poor);
+}
+
+/* Findings. */
+.tsu-finding {
+    display: grid;
+    grid-template-columns: 6px 1fr;
+    gap: 0 1rem;
+    padding: 0;
+    overflow: hidden;
+}
+
+.tsu-finding-rail {
+    background: var(--tsu-faint);
+}
+
+.tsu-finding.sev-critical .tsu-finding-rail {
+    background: linear-gradient(180deg, #ef4444, #c81e1e);
+}
+
+.tsu-finding.sev-warning .tsu-finding-rail {
+    background: linear-gradient(180deg, #fbbf24, #f59e0b);
+}
+
+.tsu-finding.sev-info .tsu-finding-rail {
+    background: linear-gradient(180deg, #a78bfa, #7f10f9);
+}
+
+.tsu-finding-body {
+    padding: 1.1rem 1.25rem 1.1rem 0;
+    min-width: 0;
+}
+
+.tsu-finding-top {
+    display: flex;
+    align-items: center;
+    gap: .45rem;
+    flex-wrap: wrap;
+    margin-bottom: .45rem;
+}
+
+.tsu-sev {
+    padding: .15rem .55rem;
+    border-radius: 999px;
+    font-size: .7rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+}
+
+.tsu-sev.sev-critical {
+    color: var(--tsu-poor);
+    background: var(--tsu-poor-soft);
+}
+
+.tsu-sev.sev-warning {
+    color: var(--tsu-fair);
+    background: var(--tsu-fair-soft);
+}
+
+.tsu-sev.sev-info {
+    color: #6d28d9;
+    background: #f5f3ff;
+}
+
+.tsu-grade {
+    padding: .15rem .55rem;
+    border-radius: 999px;
+    font-size: .7rem;
+    font-weight: 750;
+    color: var(--tsu-ink-2);
+    background: #f1f5f9;
+}
+
+.tsu-grade.grade-strong,
+.tsu-grade.grade-verified {
+    color: var(--tsu-good);
+    background: var(--tsu-good-soft);
+}
+
+.tsu-impact {
+    margin-left: auto;
+    font-size: .8rem;
+    font-weight: 750;
+    color: var(--tsu-accent-dark);
+    background: var(--tsu-accent-soft);
+    padding: .2rem .6rem;
+    border-radius: 999px;
+}
+
+.tsu-finding-title {
+    margin: 0 0 .3rem;
+    font-size: 1rem;
+    font-weight: 750;
+    color: var(--tsu-ink);
+}
+
+.tsu-finding-summary {
+    margin: 0;
+    color: var(--tsu-ink-2);
+    font-size: .9rem;
+}
+
+.tsu-details {
+    margin-top: .75rem;
+}
+
+.tsu-details summary {
+    cursor: pointer;
+    font-weight: 700;
+    font-size: .85rem;
+    color: var(--tsu-accent);
+    list-style: none;
+}
+
+.tsu-details summary::-webkit-details-marker {
+    display: none;
+}
+
+.tsu-details summary::before {
+    content: "+";
+    display: inline-grid;
+    place-items: center;
+    width: 18px;
+    height: 18px;
+    margin-right: .4rem;
+    border-radius: 6px;
+    background: var(--tsu-accent-soft);
+    font-weight: 800;
+}
+
+.tsu-details[open] summary::before {
+    content: "−";
+}
+
+.tsu-evidence {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: .5rem;
+    margin: .75rem 0;
+}
+
+.tsu-evidence div {
+    background: #fbfafe;
+    border: 1px solid var(--tsu-line-2);
+    border-radius: 10px;
+    padding: .5rem .7rem;
+}
+
+.tsu-evidence dt {
+    font-size: .7rem;
+    font-weight: 750;
+    color: var(--tsu-muted);
+    text-transform: uppercase;
+    letter-spacing: .04em;
+}
+
+.tsu-evidence dd {
+    margin: .15rem 0 0;
+    font-weight: 700;
+    color: var(--tsu-ink);
+    font-size: .85rem;
+    word-break: break-word;
+}
+
+.tsu-advice {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: .6rem;
+}
+
+.tsu-advice > div {
+    border-radius: 12px;
+    padding: .75rem .85rem;
+    font-size: .85rem;
+    color: var(--tsu-ink-2);
+}
+
+.tsu-advice h4 {
+    margin: 0 0 .25rem;
+    font-size: .75rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: .05em;
+}
+
+.tsu-advice .fix {
+    background: #f0fdf4;
+}
+
+.tsu-advice .fix h4 {
+    color: var(--tsu-good);
+}
+
+.tsu-advice .keep {
+    background: #eff6ff;
+}
+
+.tsu-advice .keep h4 {
+    color: #1d4ed8;
+}
+
+.tsu-advice .verify {
+    background: #faf5ff;
+}
+
+.tsu-advice .verify h4 {
+    color: #6d28d9;
+}
+
+.tsu-finding-actions {
+    display: flex;
+    gap: .5rem;
+    align-items: center;
+    margin-top: .8rem;
+    flex-wrap: wrap;
+}
+
+.tsu-finding-actions form {
+    margin: 0;
+}
+
+/* Lists and panels. */
+.tsu-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.tsu-list li {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: .6rem 0;
+    border-bottom: 1px dashed var(--tsu-line);
+    font-size: .875rem;
+}
+
+.tsu-list li:last-child {
+    border-bottom: 0;
+}
+
+.tsu-list .label {
+    color: var(--tsu-muted);
+}
+
+.tsu-list .value {
+    font-weight: 700;
+    color: var(--tsu-ink);
+    text-align: right;
+}
+
+.tsu-list .ok::before,
+.tsu-list .bad::before {
+    content: "";
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    margin-right: .4rem;
+    vertical-align: middle;
+}
+
+.tsu-list .ok::before {
+    background: #22c55e;
+}
+
+.tsu-list .bad::before {
+    background: #f59e0b;
+}
+
+.tsu-blind li {
+    display: block;
+    color: var(--tsu-ink-2);
+}
+
+.tsu-blind li::before {
+    content: "○";
+    color: var(--tsu-faint);
+    margin-right: .5rem;
+}
+
+.tsu-empty {
+    text-align: center;
+    padding: 2.5rem 1rem;
+    color: var(--tsu-muted);
+}
+
+.tsu-empty h3 {
+    color: var(--tsu-ink);
+    font-weight: 800;
+    margin-bottom: .4rem;
+}
+
+.tsu-empty-icon {
+    width: 64px;
+    height: 64px;
+    margin: 0 auto 1rem;
+    border-radius: 20px;
+    display: grid;
+    place-items: center;
+    background: var(--tsu-accent-soft);
+    color: var(--tsu-accent);
+}
+
+.tsu-steps {
+    counter-reset: none;
+    list-style: none;
+    padding: 0;
+    margin: 1.25rem auto 0;
+    max-width: 560px;
+    text-align: left;
+}
+
+.tsu-steps li {
+    display: flex;
+    gap: .8rem;
+    align-items: flex-start;
+    padding: .7rem .9rem;
+    margin-bottom: .5rem;
+    border: 1px solid var(--tsu-line);
+    border-radius: 12px;
+    background: #fff;
+    color: var(--tsu-ink-2);
+}
+
+.tsu-steps .n {
+    flex: 0 0 auto;
+    width: 26px;
+    height: 26px;
+    border-radius: 8px;
+    display: grid;
+    place-items: center;
+    font-weight: 800;
+    font-size: .8rem;
+    background: var(--tsu-accent-soft);
+    color: var(--tsu-accent);
+}
+
+.tsu-steps .done .n {
+    background: #dcfce7;
+    color: var(--tsu-good);
+}
+
+.tsu-note {
+    border-radius: 12px;
+    padding: .8rem 1rem;
+    background: #fbfafe;
+    border: 1px solid var(--tsu-line);
+    color: var(--tsu-ink-2);
+    font-size: .85rem;
+}
+
+.tsu-note.warn {
+    background: var(--tsu-fair-soft);
+    border-color: #fde3c3;
+}
+
+/* Histogram. */
+.tsu-hist {
+    display: flex;
+    align-items: flex-end;
+    gap: 6px;
+    height: 160px;
+    padding-top: .5rem;
+}
+
+.tsu-hist-col {
+    flex: 1 1 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    height: 100%;
+    min-width: 0;
+}
+
+.tsu-hist-bar {
+    width: 100%;
+    border-radius: 6px 6px 3px 3px;
+    background: linear-gradient(180deg, #e2479f, var(--tsu-accent));
+    min-height: 2px;
+    transition: filter .15s ease;
+}
+
+.tsu-hist-col.tone-good .tsu-hist-bar {
+    background: linear-gradient(180deg, #4ade80, #16a34a);
+}
+
+.tsu-hist-col.tone-fair .tsu-hist-bar {
+    background: linear-gradient(180deg, #fcd34d, #f59e0b);
+}
+
+.tsu-hist-col:hover .tsu-hist-bar {
+    filter: brightness(1.08) saturate(1.1);
+}
+
+.tsu-hist-label {
+    margin-top: .35rem;
+    font-size: .62rem;
+    color: var(--tsu-faint);
+    white-space: nowrap;
+    transform: rotate(-35deg);
+    transform-origin: top center;
+    height: 2rem;
+}
+
+/* Call tree. */
+.tsu-tree {
+    font-size: .82rem;
+}
+
+.tsu-tree details {
+    margin-left: 1rem;
+    border-left: 1px dashed var(--tsu-line);
+    padding-left: .5rem;
+}
+
+.tsu-tree > details {
+    margin-left: 0;
+    border-left: 0;
+    padding-left: 0;
+}
+
+.tsu-tree summary {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 110px 70px 70px;
+    gap: .75rem;
+    align-items: center;
+    padding: .3rem .4rem;
+    border-radius: 8px;
+    cursor: pointer;
+    list-style: none;
+}
+
+.tsu-tree summary::-webkit-details-marker {
+    display: none;
+}
+
+.tsu-tree summary:hover {
+    background: #fcf7fb;
+}
+
+.tsu-tree .fn {
+    font-family: SFMono-Regular, Menlo, Consolas, monospace;
+    color: var(--tsu-ink);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.tsu-tree .fn.plugin {
+    color: var(--tsu-accent-dark);
+    font-weight: 700;
+}
+
+.tsu-tree .leaf summary {
+    cursor: default;
+}
+
+/* LMS Labs banner. */
+.tsu-promo {
+    display: grid;
+    grid-template-columns: minmax(250px, 1.05fr) minmax(300px, 1.25fr) minmax(320px, 2fr);
+    gap: 1.25rem;
+    align-items: stretch;
+    margin-top: 1rem;
+    padding: 1.25rem;
+    border-radius: 22px;
+    background:
+        radial-gradient(600px 160px at 10% 0%, rgba(197, 6, 125, .10), transparent 70%),
+        radial-gradient(600px 200px at 90% 100%, rgba(127, 16, 249, .10), transparent 70%),
+        #f4f0fc;
+    border: 1px solid #e8e0f8;
+    box-shadow: var(--tsu-shadow);
+}
+
+@media (max-width: 1250px) {
+    .tsu-promo {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .tsu-promo-tiles {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (max-width: 720px) {
+    .tsu-promo {
+        grid-template-columns: 1fr;
+    }
+}
+
+.tsu-promo-left {
+    display: flex;
+    flex-direction: column;
+    gap: .8rem;
+    justify-content: center;
+}
+
+.tsu-promo-logo {
+    align-self: flex-start;
+    background: #fff;
+    border-radius: 16px;
+    padding: .6rem .9rem;
+    box-shadow: 0 8px 20px -14px rgba(76, 29, 149, .45);
+}
+
+.tsu-promo-logo img {
+    height: 42px;
+    width: auto;
+    display: block;
+}
+
+.tsu-promo-headline {
+    margin: 0;
+    font-size: 1.9rem;
+    line-height: 1.05;
+    font-weight: 850;
+    letter-spacing: -.03em;
+    color: #111a3a;
+}
+
+.tsu-promo-headline em {
+    font-style: normal;
+    background: linear-gradient(90deg, var(--tsu-purple), #9b3dff);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.tsu-famous {
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+    padding: .7rem .85rem;
+    border-radius: 14px;
+    background: #111a3a;
+    color: #fff;
+    text-decoration: none;
+    transition: transform .15s ease, box-shadow .15s ease;
+}
+
+.tsu a.tsu-famous,
+.tsu a.tsu-famous:hover {
+    color: #fff;
+    text-decoration: none;
+}
+
+.tsu-famous:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 14px 26px -16px rgba(17, 26, 58, .9);
+}
+
+.tsu-famous-star {
+    flex: 0 0 auto;
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    display: grid;
+    place-items: center;
+    background: linear-gradient(135deg, #fb923c, #f97316);
+}
+
+.tsu-famous small {
+    display: block;
+    color: #fdba74;
+    font-weight: 800;
+    letter-spacing: .08em;
+    font-size: .64rem;
+    text-transform: uppercase;
+}
+
+.tsu-famous strong {
+    display: block;
+    font-size: 1.05rem;
+    font-weight: 800;
+    line-height: 1.2;
+}
+
+.tsu-famous span.sub {
+    display: block;
+    color: #cbd5e1;
+    font-size: .72rem;
+}
+
+.tsu-promo-code {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: .7rem;
+    background: #fff;
+    border-radius: 18px;
+    padding: 1rem 1.1rem;
+    border: 1px solid #ece6fa;
+    box-shadow: 0 16px 36px -24px rgba(76, 29, 149, .5);
+}
+
+.tsu-promo-code-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: .5rem;
+}
+
+.tsu-promo-code-top span {
+    font-size: .78rem;
+    font-weight: 800;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--tsu-ink-2);
+}
+
+.tsu .tsu-promo-code-top .tsu-promo-plus {
+    letter-spacing: .01em;
+}
+
+.tsu-promo-plus {
+    padding: .25rem .65rem;
+    border-radius: 999px;
+    color: #fff;
+    font-weight: 800;
+    font-size: .8rem;
+    background: linear-gradient(135deg, #9b3dff, var(--tsu-purple));
+}
+
+.tsu .tsu-promo-gift {
+    margin: 0;
+    font-size: clamp(1.15rem, 1.9vw, 1.5rem);
+    font-weight: 800;
+    line-height: 1.2;
+    color: #111a3a;
+}
+
+.tsu-promo-enter {
+    font-size: .85rem;
+    color: var(--tsu-ink-2);
+}
+
+.tsu-promo-link {
+    display: block;
+    padding: .55rem .75rem;
+    border-radius: 12px;
+    background: #111a3a;
+    color: #fff;
+    text-decoration: none;
+    transition: transform .15s ease;
+}
+
+.tsu a.tsu-promo-link,
+.tsu a.tsu-promo-link:hover {
+    color: #fff;
+    text-decoration: none;
+}
+
+.tsu-promo-link:hover {
+    transform: translateY(-1px);
+}
+
+.tsu-promo-link small {
+    display: block;
+    color: #a5b4fc;
+    font-size: .62rem;
+    font-weight: 800;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+}
+
+.tsu-promo-link span {
+    display: block;
+    font-size: .8rem;
+    font-weight: 700;
+    word-break: break-all;
+}
+
+.tsu-promo-tiles {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: .65rem;
+}
+
+@media (max-width: 560px) {
+    .tsu-promo-tiles {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+.tsu-tile {
+    display: flex;
+    flex-direction: column;
+    border-radius: 14px;
+    background: #fff;
+    border: 1px solid #ece6fa;
+    overflow: hidden;
+    text-decoration: none;
+    transition: transform .18s ease, box-shadow .18s ease;
+    min-height: 120px;
+}
+
+.tsu a.tsu-tile,
+.tsu a.tsu-tile:hover {
+    text-decoration: none;
+    color: #111a3a;
+}
+
+.tsu-tile:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 16px 28px -18px rgba(76, 29, 149, .55);
+}
+
+.tsu-tile-name {
+    padding: .5rem .65rem .6rem;
+    font-weight: 800;
+    font-size: .82rem;
+    line-height: 1.15;
+    color: #111a3a;
+}
+
+.tsu-tile-more {
+    background: linear-gradient(160deg, #1b2450, #111a3a);
+    border-color: #111a3a;
+    justify-content: center;
+    padding: .8rem;
+}
+
+.tsu a.tsu-tile-more,
+.tsu a.tsu-tile-more:hover {
+    color: #fff;
+}
+
+.tsu-tile-more .dots {
+    display: flex;
+    gap: 5px;
+    margin-bottom: .5rem;
+}
+
+.tsu-tile-more .dots i {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    display: block;
+}
+
+.tsu-tile-more strong {
+    font-size: 1.05rem;
+    font-weight: 850;
+    line-height: 1.1;
+}
+
+.tsu-tile-more span {
+    margin-top: .3rem;
+    color: #c4b5fd;
+    font-size: .68rem;
+    font-weight: 700;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Tile illustrations drawn with CSS so no image is loaded from outside the plugin. */
+.tsu-art {
+    position: relative;
+    height: 62px;
+    background: #f6f2fe;
+    overflow: hidden;
+}
+
+.tsu-art span,
+.tsu-art i {
+    position: absolute;
+    display: block;
+    border-radius: 4px;
+}
+
+.tsu-art-grade {
+    background: #f6f2fe;
+}
+
+.tsu-art-grade span:nth-child(1) {
+    left: 12%;
+    top: 18%;
+    width: 56%;
+    height: 64%;
+    background: #fff;
+    box-shadow: 0 4px 10px -6px rgba(76, 29, 149, .4);
+}
+
+.tsu-art-grade span:nth-child(2) {
+    left: 18%;
+    top: 34%;
+    width: 36%;
+    height: 5px;
+    background: #ddd6fe;
+}
+
+.tsu-art-grade span:nth-child(3) {
+    left: 18%;
+    top: 52%;
+    width: 28%;
+    height: 5px;
+    background: #fbcfe8;
+}
+
+.tsu-art-grade i {
+    right: 10%;
+    top: 16%;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: var(--tsu-purple);
+}
+
+.tsu-art-visual {
+    background: #fff3e6;
+}
+
+.tsu-art-visual span:nth-child(1) {
+    left: 10%;
+    top: 18%;
+    width: 38%;
+    height: 64%;
+    background: linear-gradient(180deg, #fed7aa, #fb923c);
+}
+
+.tsu-art-visual span:nth-child(2) {
+    left: 56%;
+    top: 26%;
+    width: 30%;
+    height: 6px;
+    background: #c4b5fd;
+}
+
+.tsu-art-visual span:nth-child(3) {
+    left: 56%;
+    top: 48%;
+    width: 22%;
+    height: 6px;
+    background: #93c5fd;
+}
+
+.tsu-art-visual i {
+    right: 8%;
+    bottom: 12%;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: #111a3a;
+}
+
+.tsu-art-video {
+    background: #e8f1ff;
+}
+
+.tsu-art-video span:nth-child(1) {
+    left: 8%;
+    top: 14%;
+    width: 60%;
+    height: 66%;
+    background: #111a3a;
+}
+
+.tsu-art-video span:nth-child(2) {
+    left: 32%;
+    top: 34%;
+    width: 0;
+    height: 0;
+    border-radius: 0;
+    border-left: 12px solid #fff;
+    border-top: 8px solid transparent;
+    border-bottom: 8px solid transparent;
+}
+
+.tsu-art-video span:nth-child(3) {
+    right: 8%;
+    top: 22%;
+    width: 22%;
+    height: 40%;
+    background: #fff;
+    border: 2px solid #93c5fd;
+}
+
+.tsu-art-video i {
+    left: 12%;
+    bottom: 22%;
+    width: 50%;
+    height: 3px;
+    background: #f97316;
+}
+
+.tsu-art-course {
+    background: #f0fdf4;
+}
+
+.tsu-art-course span:nth-child(1) {
+    left: 8%;
+    top: 12%;
+    width: 84%;
+    height: 14px;
+    background: #86efac;
+}
+
+.tsu-art-course span:nth-child(2) {
+    left: 8%;
+    top: 40%;
+    width: 38%;
+    height: 44%;
+    background: #fff;
+    border: 1px solid #bbf7d0;
+}
+
+.tsu-art-course span:nth-child(3) {
+    left: 54%;
+    top: 40%;
+    width: 38%;
+    height: 44%;
+    background: #fff;
+    border: 1px solid #bbf7d0;
+}
+
+.tsu-art-path {
+    background: #fdf2f8;
+}
+
+.tsu-art-path span:nth-child(1) {
+    left: 8%;
+    top: 58%;
+    width: 84%;
+    height: 2px;
+    background: repeating-linear-gradient(90deg, #f472b6 0 6px, transparent 6px 10px);
+}
+
+.tsu-art-path span:nth-child(2) {
+    left: 18%;
+    top: 46%;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    border: 3px solid #f472b6;
+    background: #fff;
+}
+
+.tsu-art-path span:nth-child(3) {
+    left: 52%;
+    top: 46%;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    border: 3px solid #f472b6;
+    background: #fff;
+}
+
+.tsu-art-path i {
+    right: 12%;
+    top: 40%;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: var(--tsu-accent);
+}
+
+.tsu-art-blocks {
+    background: #eef2ff;
+}
+
+.tsu-art-blocks span:nth-child(1) {
+    left: 10%;
+    top: 16%;
+    width: 36%;
+    height: 60%;
+    background: #fff;
+    border-top: 8px solid #60a5fa;
+}
+
+.tsu-art-blocks span:nth-child(2) {
+    left: 54%;
+    top: 16%;
+    width: 36%;
+    height: 60%;
+    background: #fff;
+    border-top: 8px solid #a855f7;
+}
+
+.tsu-art-blocks i {
+    left: 30%;
+    top: 46%;
+    width: 40%;
+    height: 10px;
+    border-radius: 999px;
+    background: #f97316;
+    transform: rotate(-12deg);
+}
+
+.tsu-art-quiz {
+    background: #f8fafc;
+}
+
+.tsu-art-quiz span:nth-child(1) {
+    left: 12%;
+    top: 16%;
+    width: 60%;
+    height: 5px;
+    background: #111a3a;
+}
+
+.tsu-art-quiz span:nth-child(2) {
+    left: 12%;
+    top: 38%;
+    width: 70%;
+    height: 10px;
+    background: #bbf7d0;
+}
+
+.tsu-art-quiz span:nth-child(3) {
+    left: 12%;
+    top: 62%;
+    width: 70%;
+    height: 10px;
+    background: #e2e8f0;
+}
+
+.tsu-art-quiz i {
+    right: 8%;
+    top: 12%;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: #a855f7;
+}
+
+.tsu-promo-links {
+    grid-column: 1 / -1;
+    display: flex;
+    gap: .6rem;
+    flex-wrap: wrap;
+    align-items: center;
+    padding-top: .9rem;
+    border-top: 1px solid #e3d9f7;
+}
+
+.tsu-promo-links .lead {
+    font-size: .8rem;
+    font-weight: 700;
+    color: var(--tsu-muted);
+    margin-right: .25rem;
+}
+
+.tsu-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: .45rem;
+    padding: .45rem .8rem;
+    border-radius: 999px;
+    background: #fff;
+    border: 1px solid #e6dff7;
+    font-size: .8rem;
+    font-weight: 750;
+    color: #111a3a;
+    text-decoration: none;
+    transition: transform .15s ease, box-shadow .15s ease;
+}
+
+.tsu a.tsu-chip,
+.tsu a.tsu-chip:hover {
+    color: #111a3a;
+    text-decoration: none;
+}
+
+.tsu-chip:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 8px 16px -12px rgba(76, 29, 149, .6);
+}
+
+.tsu-chip svg {
+    width: 16px;
+    height: 16px;
+    flex: 0 0 auto;
+}
+
+/* Compact banner on inner pages. */
+.tsu-strip {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-top: 1rem;
+    padding: .7rem 1rem;
+    border-radius: 16px;
+    background: linear-gradient(90deg, #f6f0fd, #fdf1f8);
+    border: 1px solid #ebe1f8;
+}
+
+.tsu-strip img {
+    height: 28px;
+    width: auto;
+}
+
+.tsu-strip-text {
+    flex: 1 1 260px;
+    font-size: .875rem;
+    color: var(--tsu-ink-2);
+}
+
+.tsu-strip-text strong {
+    color: #111a3a;
+}
+
+.tsu-footnote {
+    margin-top: 1rem;
+    color: var(--tsu-faint);
+    font-size: .78rem;
+    text-align: center;
+}
+
+.tsu .chart-area {
+    margin-top: .25rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .tsu *,
+    .tsu *::before,
+    .tsu *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+.tsu-tile-more .dots i:nth-child(1) {
+    background: #f97316;
+}
+
+.tsu-tile-more .dots i:nth-child(2) {
+    background: #a3e635;
+}
+
+.tsu-tile-more .dots i:nth-child(3) {
+    background: #3b82f6;
+}
+
+.tsu-tile-more .dots i:nth-child(4) {
+    background: #ec4899;
+}
+
+.tsu-aside {
+    align-content: start;
+}
+
+/* LMS Labs quick start inside the banner. */
+.tsu-quickstart {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: minmax(180px, 220px) 1fr;
+    gap: 1rem;
+    align-items: center;
+    padding: .9rem 1rem;
+    border-radius: 16px;
+    background: #fff;
+    border: 1px solid #ece6fa;
+}
+
+@media (max-width: 900px) {
+    .tsu-quickstart {
+        grid-template-columns: 1fr;
+    }
+}
+
+.tsu-quickstart-head strong {
+    display: block;
+    font-size: 1rem;
+    font-weight: 850;
+    color: #111a3a;
+    letter-spacing: -.01em;
+}
+
+.tsu-quickstart-head span {
+    display: block;
+    font-size: .78rem;
+    color: var(--tsu-muted);
+    margin-top: .15rem;
+}
+
+.tsu-quickstart-steps {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: .6rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+@media (max-width: 900px) {
+    .tsu-quickstart-steps {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 480px) {
+    .tsu-quickstart-steps {
+        grid-template-columns: 1fr;
+    }
+}
+
+.tsu-quickstart-steps a {
+    display: flex;
+    gap: .6rem;
+    align-items: flex-start;
+    height: 100%;
+    padding: .6rem .7rem;
+    border-radius: 12px;
+    background: #faf8ff;
+    border: 1px solid #efe9fb;
+    text-decoration: none;
+    transition: transform .15s ease, box-shadow .15s ease, border-color .15s ease;
+}
+
+.tsu .tsu-quickstart-steps a,
+.tsu .tsu-quickstart-steps a:hover {
+    text-decoration: none;
+    color: #111a3a;
+}
+
+.tsu-quickstart-steps a:hover {
+    transform: translateY(-2px);
+    border-color: #e3d4fb;
+    box-shadow: 0 12px 22px -16px rgba(76, 29, 149, .6);
+}
+
+.tsu-quickstart-steps .n {
+    flex: 0 0 auto;
+    width: 26px;
+    height: 26px;
+    border-radius: 9px;
+    display: grid;
+    place-items: center;
+    font-weight: 850;
+    font-size: .8rem;
+    color: #fff;
+    background: linear-gradient(135deg, var(--tsu-accent), var(--tsu-purple));
+}
+
+.tsu-quickstart-steps .t strong {
+    display: block;
+    font-size: .82rem;
+    font-weight: 800;
+    line-height: 1.2;
+}
+
+.tsu-quickstart-steps .t span {
+    display: block;
+    font-size: .74rem;
+    color: var(--tsu-muted);
+    margin-top: .15rem;
+    line-height: 1.3;
+}
+
+.tsu-rating-good {
+    color: var(--tsu-good);
+    background: var(--tsu-good-soft);
+}
+
+.tsu-rating-fair {
+    color: var(--tsu-fair);
+    background: var(--tsu-fair-soft);
+}
+
+.tsu-rating-poor {
+    color: var(--tsu-poor);
+    background: var(--tsu-poor-soft);
+}
+
+.tsu-rating-unknown {
+    color: var(--tsu-muted);
+    background: #f1f5f9;
+}
+
+.tsu-kpi.tone-unknown::after {
+    background: var(--tsu-faint);
+}
+
+.tsu-tone-unknown,
+.tsu-tone-none,
+.tsu-tone-neutral {
+    color: inherit;
+}
+
+.tsu .tsu-table th,
+.tsu .tsu-table td {
+    border-left: 0;
+    border-right: 0;
+    border-top: 0;
+}
+
+.tsu-grid-main > .tsu-aside {
+    align-self: start;
+}
+
+/* Guided plan: a stepper and one focused screen at a time. */
+.tsu-plan {
+    max-width: 880px;
+    margin: 1.5rem auto 0;
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+}
+
+.tsu .tsu-stepper {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: .5rem;
+    counter-reset: none;
+}
+
+.tsu .tsu-stepper li {
+    position: relative;
+}
+
+.tsu .tsu-stepper li + li::before {
+    content: "";
+    position: absolute;
+    top: 21px;
+    left: calc(-50% + 26px);
+    right: calc(50% + 26px);
+    height: 3px;
+    border-radius: 3px;
+    background: var(--tsu-line);
+}
+
+.tsu .tsu-stepper li.done + li::before,
+.tsu .tsu-stepper li.current::before {
+    background: linear-gradient(90deg, var(--tsu-purple), var(--tsu-accent));
+}
+
+.tsu .tsu-stepper a {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: .45rem;
+    text-decoration: none;
+    color: var(--tsu-muted);
+    font-weight: 700;
+    font-size: .9rem;
+}
+
+.tsu-stepper-dot {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: var(--tsu-card);
+    border: 2px solid var(--tsu-line);
+    color: var(--tsu-muted);
+    font-size: 1.05rem;
+    font-weight: 800;
+    transition: transform .15s ease, box-shadow .15s ease;
+}
+
+.tsu .tsu-stepper a:hover .tsu-stepper-dot {
+    transform: translateY(-2px);
+    box-shadow: var(--tsu-shadow-hover);
+}
+
+.tsu .tsu-stepper li.done .tsu-stepper-dot {
+    background: var(--tsu-good);
+    border-color: var(--tsu-good);
+    color: #fff;
+}
+
+.tsu .tsu-stepper li.current .tsu-stepper-dot {
+    background: linear-gradient(135deg, var(--tsu-purple), var(--tsu-accent));
+    border-color: transparent;
+    color: #fff;
+    box-shadow: 0 0 0 6px var(--tsu-accent-ring), 0 12px 26px -12px rgba(197, 6, 125, .7);
+}
+
+.tsu .tsu-stepper li.current a {
+    color: var(--tsu-ink);
+}
+
+.tsu .tsu-stage {
+    padding: clamp(1.25rem, 3vw, 2.25rem);
+}
+
+.tsu .tsu-stage-kicker {
+    margin: 0 0 .35rem;
+    color: var(--tsu-accent);
+    font-weight: 800;
+    font-size: .9rem;
+}
+
+.tsu .tsu-stage-title {
+    margin: 0;
+    font-size: clamp(1.4rem, 2.4vw, 1.85rem);
+    font-weight: 800;
+    letter-spacing: -.01em;
+    line-height: 1.2;
+    text-wrap: balance;
+}
+
+.tsu .tsu-stage-lead {
+    margin: .6rem 0 0;
+    color: var(--tsu-ink-2);
+    font-size: 1.02rem;
+    line-height: 1.55;
+    max-width: 62ch;
+}
+
+.tsu .tsu-stage-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .6rem;
+    justify-content: flex-end;
+    align-items: center;
+    margin-top: 1.5rem;
+}
+
+.tsu .tsu-stage-actions form {
+    margin: 0;
+}
+
+.tsu .tsu-stage-actions.spread {
+    justify-content: space-between;
+}
+
+.tsu .tsu-stage-actions .tsu-stage-actions {
+    margin-top: 0;
+}
+
+.tsu .tsu-btn-lg {
+    padding: .85rem 1.6rem;
+    font-size: 1.05rem;
+}
+
+.tsu .tsu-stage-foot {
+    margin: 1.25rem 0 0;
+    padding-top: 1rem;
+    border-top: 1px solid var(--tsu-line-2);
+    color: var(--tsu-muted);
+    font-size: .88rem;
+    text-align: center;
+}
+
+.tsu .tsu-checklist {
+    list-style: none;
+    margin: 1.5rem 0 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: .75rem;
+}
+
+.tsu .tsu-checklist > li {
+    border: 1px solid var(--tsu-line);
+    border-radius: var(--tsu-radius-sm);
+    padding: .9rem 1rem;
+    background: var(--tsu-card);
+}
+
+.tsu .tsu-checklist > li.todo {
+    border-color: #f6c58f;
+    background: var(--tsu-fair-soft);
+}
+
+.tsu-check-row {
+    display: flex;
+    align-items: center;
+    gap: .85rem;
+}
+
+.tsu-check-icon {
+    flex: 0 0 auto;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-weight: 900;
+    color: #fff;
+    background: var(--tsu-good);
+}
+
+.tsu-checklist li.todo .tsu-check-icon {
+    background: #d97706;
+}
+
+.tsu-check-icon.big {
+    width: 64px;
+    height: 64px;
+    margin: 0 auto 1rem;
+}
+
+.tsu-check-text {
+    flex: 1 1 auto;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: .1rem;
+}
+
+.tsu-check-text span {
+    color: var(--tsu-muted);
+    font-size: .9rem;
+}
+
+.tsu-chip-status {
+    flex: 0 0 auto;
+    padding: .25rem .7rem;
+    border-radius: 999px;
+    font-size: .8rem;
+    font-weight: 800;
+    background: var(--tsu-good-soft);
+    color: var(--tsu-good);
+}
+
+.tsu-checklist li.todo .tsu-chip-status {
+    background: #fff;
+    color: var(--tsu-fair);
+}
+
+.tsu .tsu-howto {
+    margin-top: .9rem;
+    padding: 1rem 1.1rem;
+    border-radius: var(--tsu-radius-sm);
+    background: var(--tsu-card);
+    border: 1px solid var(--tsu-line);
+}
+
+.tsu .tsu-howto h3,
+.tsu .tsu-howto h4,
+.tsu .tsu-confirm h4 {
+    margin: 0 0 .5rem;
+    font-size: .95rem;
+    font-weight: 800;
+}
+
+.tsu .tsu-howto ol {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: tsu-step;
+    display: flex;
+    flex-direction: column;
+    gap: .55rem;
+}
+
+.tsu .tsu-howto ol li {
+    counter-increment: tsu-step;
+    display: grid;
+    grid-template-columns: 28px minmax(0, 1fr);
+    gap: .6rem;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.tsu .tsu-howto ol li::before {
+    content: counter(tsu-step);
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: var(--tsu-accent-soft);
+    color: var(--tsu-accent);
+    font-weight: 800;
+    font-size: .85rem;
+}
+
+.tsu .tsu-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem 1rem;
+    margin: .8rem 0 0;
+}
+
+.tsu .tsu-links a {
+    font-weight: 700;
+}
+
+.tsu .tsu-results {
+    list-style: none;
+    margin: 1.25rem 0 0;
+    padding: 0;
+    border: 1px solid var(--tsu-line);
+    border-radius: var(--tsu-radius-sm);
+    overflow: hidden;
+}
+
+.tsu .tsu-results li {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto 7rem;
+    gap: 1rem;
+    align-items: center;
+    padding: .7rem 1rem;
+    border-top: 1px solid var(--tsu-line-2);
+}
+
+.tsu .tsu-results li:first-child {
+    border-top: 0;
+}
+
+.tsu .tsu-results .name {
+    font-weight: 700;
+}
+
+.tsu .tsu-results .value {
+    font-variant-numeric: tabular-nums;
+    color: var(--tsu-ink-2);
+}
+
+.tsu-rate {
+    justify-self: end;
+    padding: .2rem .65rem;
+    border-radius: 999px;
+    font-size: .8rem;
+    font-weight: 800;
+}
+
+.tsu-rate.rate-good {
+    background: var(--tsu-good-soft);
+    color: var(--tsu-good);
+}
+
+.tsu-rate.rate-fair {
+    background: var(--tsu-fair-soft);
+    color: var(--tsu-fair);
+}
+
+.tsu-rate.rate-poor {
+    background: #fff1e6;
+    color: #c2410c;
+}
+
+.tsu-rate.rate-unknown {
+    background: var(--tsu-line-2);
+    color: var(--tsu-muted);
+}
+
+.tsu .tsu-progress {
+    margin-top: 1.5rem;
+    height: 14px;
+    border-radius: 999px;
+    background: var(--tsu-line-2);
+    overflow: hidden;
+}
+
+.tsu .tsu-progress span {
+    display: block;
+    height: 100%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, var(--tsu-purple), var(--tsu-accent));
+}
+
+.tsu .tsu-meters {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+    margin-top: 1rem;
+}
+
+.tsu .tsu-meters div {
+    display: flex;
+    flex-direction: column;
+    gap: .15rem;
+    padding: .9rem 1rem;
+    border-radius: var(--tsu-radius-sm);
+    background: var(--tsu-bg);
+}
+
+.tsu .tsu-meters strong {
+    font-size: 1.6rem;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+}
+
+.tsu .tsu-meters span {
+    color: var(--tsu-muted);
+    font-size: .9rem;
+}
+
+.tsu .tsu-fixbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.tsu .tsu-dots {
+    display: flex;
+    gap: .4rem;
+    flex-wrap: wrap;
+}
+
+.tsu .tsu-dots a {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--tsu-line);
+    transition: transform .15s ease;
+}
+
+.tsu .tsu-dots a:hover {
+    transform: scale(1.25);
+}
+
+.tsu .tsu-dots a.current {
+    width: 28px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, var(--tsu-purple), var(--tsu-accent));
+}
+
+.tsu .tsu-fix {
+    margin-top: 1.25rem;
+}
+
+.tsu-fix-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .45rem;
+    align-items: center;
+}
+
+.tsu .tsu-fix-title {
+    margin: .7rem 0 0;
+    font-size: 1.3rem;
+    font-weight: 800;
+    line-height: 1.3;
+    overflow-wrap: anywhere;
+}
+
+.tsu .tsu-fix-why {
+    margin: .5rem 0 0;
+    color: var(--tsu-ink-2);
+    line-height: 1.55;
+}
+
+.tsu .tsu-fix .tsu-howto {
+    margin-top: 1.1rem;
+    background: var(--tsu-bg);
+    border-color: transparent;
+}
+
+.tsu .tsu-confirm {
+    margin-top: .8rem;
+    padding: .9rem 1.1rem;
+    border-radius: var(--tsu-radius-sm);
+    background: var(--tsu-good-soft);
+}
+
+.tsu .tsu-confirm p {
+    margin: 0;
+    line-height: 1.5;
+}
+
+.tsu .tsu-fix .tsu-details {
+    margin-top: .8rem;
+}
+
+.tsu .tsu-allclear {
+    text-align: center;
+    padding: 1.5rem 0 .5rem;
+}
+
+.tsu .tsu-allclear .tsu-stage-lead {
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.tsu .tsu-back {
+    display: inline-flex;
+    align-items: center;
+    gap: .35rem;
+    font-weight: 700;
+    text-decoration: none;
+    margin-right: auto;
+}
+
+@media (max-width: 640px) {
+    .tsu .tsu-stepper-name {
+        font-size: .78rem;
+    }
+
+    .tsu .tsu-results li {
+        grid-template-columns: minmax(0, 1fr) auto;
+    }
+
+    .tsu .tsu-results .value {
+        display: none;
+    }
+
+    .tsu .tsu-meters {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Teaching dropdowns: technical detail stays out of the way until asked for. */
+.tsu details.tsu-learn {
+    margin-top: .4rem;
+}
+
+.tsu details.tsu-learn > summary {
+    display: inline-flex;
+    align-items: center;
+    gap: .35rem;
+    cursor: pointer;
+    list-style: none;
+    color: var(--tsu-accent);
+    font-weight: 700;
+    font-size: .88rem;
+}
+
+.tsu details.tsu-learn > summary::-webkit-details-marker {
+    display: none;
+}
+
+.tsu details.tsu-learn > summary::before {
+    content: "?";
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-size: .72rem;
+    font-weight: 900;
+    color: #fff;
+    background: var(--tsu-accent);
+}
+
+.tsu details.tsu-learn[open] > summary::before {
+    content: "–";
+}
+
+.tsu details.tsu-learn > div {
+    margin-top: .5rem;
+    padding: .75rem .9rem;
+    border-radius: var(--tsu-radius-sm);
+    background: var(--tsu-accent-soft);
+    border: 1px solid rgba(197, 6, 125, .12);
+    display: flex;
+    flex-direction: column;
+    gap: .4rem;
+}
+
+.tsu details.tsu-learn p {
+    margin: 0;
+    line-height: 1.55;
+    color: var(--tsu-ink-2);
+    font-size: .92rem;
+}
+
+.tsu details.tsu-learn code {
+    display: block;
+    padding: .45rem .65rem;
+    border-radius: 8px;
+    background: #111a3a;
+    color: #f8fafc;
+    font-size: .84rem;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    user-select: all;
+}
+
+.tsu details.tsu-learn-stage {
+    margin-top: .75rem;
+}
+
+.tsu a.tsu-pill,
+.tsu a.tsu-pill:hover {
+    text-decoration: none;
+    color: var(--tsu-ink-2);
+}
+
+.tsu a.tsu-pill:hover {
+    border-color: #f6c58f;
+}
+
+.tsu .tsu-results .tsu-result-fix {
+    grid-column: 1 / -1;
+    margin-top: 0;
+}
+
+.tsu .tsu-mini-steps {
+    margin: 0;
+    padding-left: 1.2rem;
+    display: flex;
+    flex-direction: column;
+    gap: .4rem;
+    line-height: 1.5;
+}
+
+.tsu .tsu-kpi .tsu-howto ol li {
+    font-size: .92rem;
+}
+
+.tsu-rate {
+    white-space: nowrap;
+}

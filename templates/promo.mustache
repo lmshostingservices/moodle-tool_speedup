@@ -1,0 +1,97 @@
+{{!
+    This file is part of Moodle - https://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+}}
+{{!
+    @template tool_speedup/promo
+
+    The "brought to you by LMS Labs" banner. Shown only on Speed Up pages; all images ship with the plugin.
+
+    Example context (json):
+    {
+        "full": true,
+        "logourl": "https://example.com/logo.png",
+        "website": "https://lms-labs.com",
+        "websitelabel": "lms-labs.com",
+        "plugins": "https://lms-labs.com/plugins",
+        "pluginslabel": "lms-labs.com/plugins",
+        "youtube": "https://www.youtube.com/",
+        "marketplace": "https://marketplace.moodle.com/",
+        "tiles": [{"name": "Fast Grade", "art": "grade", "url": "https://lms-labs.com"}],
+        "more": "+69 more plugins",
+        "steps": [{"number": 1, "title": "Get Quick Links", "text": "Free block", "url": "https://lms-labs.com"}]
+    }
+}}
+{{#full}}
+<section class="tsu-promo" aria-label="{{#str}} promo_label, tool_speedup {{/str}}">
+    <div class="tsu-promo-left">
+        <a class="tsu-promo-logo" href="{{website}}" target="_blank" rel="noopener"><img src="{{logourl}}" alt="{{#str}} lmslabs, tool_speedup {{/str}}"></a>
+        <p class="tsu-promo-headline">{{#str}} promo_headline_a, tool_speedup {{/str}} <em>{{#str}} promo_headline_b, tool_speedup {{/str}}</em><br>{{#str}} promo_headline_c, tool_speedup {{/str}}</p>
+        <a class="tsu-famous" href="https://lms-labs.com/docs/ai-grader" target="_blank" rel="noopener">
+            <span class="tsu-famous-star" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24"><path fill="#fff" d="m12 2.8 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 16.8l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg></span>
+            <span><small>{{#str}} promo_famous, tool_speedup {{/str}}</small><strong>{{#str}} promo_essaygrader, tool_speedup {{/str}}</strong><span class="sub">{{#str}} promo_essaygrader_sub, tool_speedup {{/str}}</span></span>
+        </a>
+    </div>
+    <div class="tsu-promo-code">
+        <div class="tsu-promo-code-top"><span>{{#str}} pluginname, tool_speedup {{/str}}</span><span class="tsu-promo-plus">{{#str}} promo_free, tool_speedup {{/str}}</span></div>
+        <p class="tsu-promo-gift">{{#str}} promo_gift, tool_speedup {{/str}}</p>
+        <div class="tsu-promo-enter">{{#str}} promo_gift_sub, tool_speedup {{/str}}</div>
+        <a class="tsu-promo-link" href="{{plugins}}" target="_blank" rel="noopener"><small>{{#str}} promo_explore, tool_speedup {{/str}}</small><span>{{pluginslabel}}</span></a>
+    </div>
+    <div class="tsu-promo-tiles">
+        {{#tiles}}
+        <a class="tsu-tile" href="{{url}}" target="_blank" rel="noopener">
+            <div class="tsu-art tsu-art-{{art}}" aria-hidden="true"><span></span><span></span><span></span><i></i></div>
+            <div class="tsu-tile-name">{{name}}</div>
+        </a>
+        {{/tiles}}
+        <a class="tsu-tile tsu-tile-more" href="{{plugins}}" target="_blank" rel="noopener">
+            <div class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+            <strong>{{more}}</strong>
+            <span>{{#str}} promo_seeall, tool_speedup {{/str}}</span>
+        </a>
+    </div>
+    <div class="tsu-quickstart">
+        <div class="tsu-quickstart-head">
+            <strong>{{#str}} promo_quickstart, tool_speedup {{/str}}</strong>
+            <span>{{#str}} promo_quickstart_sub, tool_speedup {{/str}}</span>
+        </div>
+        <ol class="tsu-quickstart-steps">
+            {{#steps}}
+            <li><a href="{{url}}" target="_blank" rel="noopener">
+                <span class="n">{{number}}</span>
+                <span class="t"><strong>{{title}}</strong><span>{{text}}</span></span>
+            </a></li>
+            {{/steps}}
+        </ol>
+    </div>
+    <div class="tsu-promo-links">
+        <span class="lead">{{#str}} promo_follow, tool_speedup {{/str}}</span>
+        <a class="tsu-chip" href="{{youtube}}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1.5" y="5" width="21" height="14" rx="4" fill="#ff0033"/><path d="M10 9v6l5-3z" fill="#fff"/></svg>{{#str}} promo_youtube, tool_speedup {{/str}}</a>
+        <a class="tsu-chip" href="{{marketplace}}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#f98012"/><path d="M7 15.5V10l5-2.5 5 2.5v5.5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>{{#str}} promo_marketplace, tool_speedup {{/str}}</a>
+        <a class="tsu-chip" href="{{plugins}}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2" fill="#7f10f9"/><rect x="13" y="3" width="8" height="8" rx="2" fill="#c5067d"/><rect x="3" y="13" width="8" height="8" rx="2" fill="#3b82f6"/><rect x="13" y="13" width="8" height="8" rx="2" fill="#a3e635"/></svg>{{#str}} promo_allplugins, tool_speedup {{/str}}</a>
+        <a class="tsu-chip" href="{{website}}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="none" stroke="#111a3a" stroke-width="2"/><path d="M2.5 12h19M12 2.5c3 3.2 3 15.8 0 19M12 2.5c-3 3.2-3 15.8 0 19" fill="none" stroke="#111a3a" stroke-width="1.6"/></svg>{{websitelabel}}</a>
+    </div>
+</section>
+{{/full}}
+{{^full}}
+<aside class="tsu-strip" aria-label="{{#str}} promo_label, tool_speedup {{/str}}">
+    <img src="{{logourl}}" alt="{{#str}} lmslabs, tool_speedup {{/str}}">
+    <div class="tsu-strip-text">{{#str}} promo_strip, tool_speedup {{/str}}</div>
+    <a class="tsu-chip" href="{{youtube}}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1.5" y="5" width="21" height="14" rx="4" fill="#ff0033"/><path d="M10 9v6l5-3z" fill="#fff"/></svg>{{#str}} promo_youtube, tool_speedup {{/str}}</a>
+    <a class="tsu-chip" href="{{marketplace}}" target="_blank" rel="noopener">{{#str}} promo_marketplace, tool_speedup {{/str}}</a>
+    <a class="tsu-btn tsu-btn-primary tsu-btn-sm" href="{{plugins}}" target="_blank" rel="noopener">{{#str}} promo_claim, tool_speedup {{/str}}</a>
+</aside>
+{{/full}}

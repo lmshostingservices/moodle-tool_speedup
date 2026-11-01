@@ -1,0 +1,65 @@
+{{!
+    This file is part of Moodle - https://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+}}
+{{!
+    @template tool_speedup/plugin
+
+    One plugin: where its time goes and on which pages.
+
+    Example context (json):
+    {"found": false, "name": "Block X", "component": "block_x", "backurl": "#", "pages": [], "entries": [], "legend": []}
+}}
+<p><a class="tsu-btn tsu-btn-sm" href="{{backurl}}">← {{#str}} backtoplugins, tool_speedup {{/str}}</a></p>
+<div class="tsu-card">
+    <div class="tsu-card-head">
+        <div><h3 class="tsu-card-title">{{name}}</h3><p class="tsu-card-sub"><code>{{component}}</code></p></div>
+    </div>
+    {{^found}}<div class="tsu-note">{{#str}} nodataforplugin, tool_speedup {{/str}}</div>{{/found}}
+    {{#found}}{{#summary}}
+    <div class="tsu-grid tsu-grid-kpi">
+        <div class="tsu-card tsu-kpi tone-brand"><div class="tsu-kpi-label">{{#str}} col_perrequest, tool_speedup {{/str}}</div><div class="tsu-kpi-value">{{perrequest}}</div><div class="tsu-kpi-hint">{{#str}} perrequest_hint, tool_speedup {{/str}}</div></div>
+        <div class="tsu-card tsu-kpi"><div class="tsu-kpi-label">{{#str}} col_whenused, tool_speedup {{/str}}</div><div class="tsu-kpi-value">{{whenused}}</div><div class="tsu-kpi-hint">{{#str}} whenused_hint, tool_speedup {{/str}}</div></div>
+        <div class="tsu-card tsu-kpi"><div class="tsu-kpi-label">{{#str}} col_presence, tool_speedup {{/str}}</div><div class="tsu-kpi-value">{{presence}}</div><div class="tsu-kpi-hint">{{#str}} presence_hint, tool_speedup {{/str}}</div></div>
+        <div class="tsu-card tsu-kpi"><div class="tsu-kpi-label">{{#str}} col_sitetime, tool_speedup {{/str}}</div><div class="tsu-kpi-value">{{share}}</div><div class="tsu-kpi-hint">{{#str}} sitetime_hint, tool_speedup {{/str}}</div></div>
+    </div>
+    <div class="tsu-section">
+        <div class="tsu-stack">{{#segments}}<span class="tsu-res-{{resource}}" style="width: {{width}}%" title="{{label}}"></span>{{/segments}}</div>
+        <div class="tsu-section">{{> tool_speedup/legend }}</div>
+    </div>
+    {{/summary}}{{/found}}
+</div>
+<div class="tsu-grid tsu-grid-2 tsu-section">
+    <div class="tsu-card">
+        <h3 class="tsu-card-title">{{#str}} plugin_pages, tool_speedup {{/str}}</h3>
+        {{#haspages}}
+        <div class="tsu-table-wrap tsu-section">
+            <table class="tsu-table">
+                <thead><tr><th>{{#str}} col_page, tool_speedup {{/str}}</th><th class="num">{{#str}} col_perrequest, tool_speedup {{/str}}</th><th class="num">{{#str}} col_pageshare, tool_speedup {{/str}}</th><th class="num">{{#str}} resource_db, tool_speedup {{/str}}</th><th class="num">{{#str}} resource_http, tool_speedup {{/str}}</th></tr></thead>
+                <tbody>
+                {{#pages}}<tr><td><a class="tsu-route" href="{{url}}">{{route}}</a><div class="tsu-bar tsu-section"><span style="width: {{bar}}%"></span></div></td><td class="num strong">{{perrequest}}</td><td class="num">{{share}}</td><td class="num">{{db}}</td><td class="num">{{http}}</td></tr>{{/pages}}
+                </tbody>
+            </table>
+        </div>
+        {{/haspages}}
+        {{^haspages}}<div class="tsu-note tsu-section">{{#str}} nodataforplugin, tool_speedup {{/str}}</div>{{/haspages}}
+    </div>
+    <div class="tsu-card">
+        <h3 class="tsu-card-title">{{#str}} plugin_entries, tool_speedup {{/str}}</h3>
+        <p class="tsu-card-sub">{{#str}} plugin_entries_sub, tool_speedup {{/str}}</p>
+        {{#hasentries}}<ul class="tsu-list tsu-section">{{#entries}}<li><code>{{label}}</code><span class="value">{{ms}}</span></li>{{/entries}}</ul>{{/hasentries}}
+        {{^hasentries}}<div class="tsu-note tsu-section">{{#str}} nodataforplugin, tool_speedup {{/str}}</div>{{/hasentries}}
+    </div>
+</div>

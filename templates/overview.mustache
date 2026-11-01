@@ -1,0 +1,131 @@
+{{!
+    This file is part of Moodle - https://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+}}
+{{!
+    @template tool_speedup/overview
+
+    Overview: headline numbers, trend, top findings, costliest plugins and slowest pages.
+
+    Example context (json):
+    {"hasdata": false, "gettingstarted": [{"number": 1, "text": "Make sure cron runs", "done": true}], "findings": [],
+     "plugins": [], "pages": [], "health": [], "blindspots": [], "excimer": true}
+}}
+{{^hasdata}}
+<div class="tsu-card tsu-empty">
+    <div class="tsu-empty-icon" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 6v6l4 2"/><circle cx="12" cy="12" r="9"/></svg></div>
+    <h3>{{#str}} empty_title, tool_speedup {{/str}}</h3>
+    <p>{{#str}} empty_text, tool_speedup {{/str}}</p>
+    <ol class="tsu-steps">
+        {{#gettingstarted}}<li class="{{#done}}done{{/done}}"><span class="n">{{#done}}✓{{/done}}{{^done}}{{number}}{{/done}}</span><span>{{text}}</span></li>{{/gettingstarted}}
+    </ol>
+    <p class="tsu-section"><a class="tsu-btn tsu-btn-primary" href="{{quickcheckurl}}">{{#str}} runquickcheck, tool_speedup {{/str}}</a></p>
+</div>
+{{/hasdata}}
+{{#hasdata}}
+{{> tool_speedup/kpis }}
+
+{{#chart}}
+<div class="tsu-card tsu-section">
+    <div class="tsu-card-head">
+        <div><h3 class="tsu-card-title">{{#str}} trend_title, tool_speedup {{/str}}</h3><p class="tsu-card-sub">{{#str}} trend_sub, tool_speedup {{/str}}</p></div>
+    </div>
+    {{{chart}}}
+</div>
+{{/chart}}
+
+<div class="tsu-grid tsu-grid-main tsu-section">
+    <div class="tsu-grid">
+        <div class="tsu-card">
+            <div class="tsu-card-head">
+                <div><h3 class="tsu-card-title">{{#str}} topfindings, tool_speedup {{/str}}</h3><p class="tsu-card-sub">{{#str}} topfindings_sub, tool_speedup {{/str}}</p></div>
+                <a class="tsu-btn tsu-btn-sm" href="{{findingsurl}}">{{#str}} viewall, tool_speedup {{/str}}</a>
+            </div>
+            {{#findings.0}}<div class="tsu-grid">{{#findings}}{{> tool_speedup/finding }}{{/findings}}</div>{{/findings.0}}
+            {{^findings.0}}<div class="tsu-note">{{#str}} nofindings, tool_speedup {{/str}}</div>{{/findings.0}}
+        </div>
+
+        <div class="tsu-card">
+            <div class="tsu-card-head">
+                <div><h3 class="tsu-card-title">{{#str}} topplugins, tool_speedup {{/str}}</h3><p class="tsu-card-sub">{{#str}} topplugins_sub, tool_speedup, {{profiled}} {{/str}}</p></div>
+                <a class="tsu-btn tsu-btn-sm" href="{{pluginsurl}}">{{#str}} viewall, tool_speedup {{/str}}</a>
+            </div>
+            {{#hasplugins}}
+            <div class="tsu-table-wrap">
+                <table class="tsu-table">
+                    <thead><tr><th>{{#str}} col_plugin, tool_speedup {{/str}}</th><th class="num">{{#str}} col_perrequest, tool_speedup {{/str}}</th><th>{{#str}} col_impact, tool_speedup {{/str}}</th><th>{{#str}} col_split, tool_speedup {{/str}}</th></tr></thead>
+                    <tbody>
+                    {{#plugins}}
+                    <tr>
+                        <td><a class="tsu-name" href="{{url}}">{{name}}</a><span class="tsu-meta">{{component}}</span></td>
+                        <td class="num strong">{{perrequest}}</td>
+                        <td><div class="tsu-bar"><span style="width: {{bar}}%"></span></div></td>
+                        <td><div class="tsu-stack">{{#segments}}<span class="tsu-res-{{resource}}" style="width: {{width}}%" title="{{label}}"></span>{{/segments}}</div></td>
+                    </tr>
+                    {{/plugins}}
+                    </tbody>
+                </table>
+            </div>
+            {{/hasplugins}}
+            {{^hasplugins}}
+                {{#excimer}}<div class="tsu-note">{{#str}} noplugins, tool_speedup {{/str}}</div>{{/excimer}}
+                {{^excimer}}<div class="tsu-note warn">{{#str}} noexcimer, tool_speedup {{/str}}</div>{{/excimer}}
+            {{/hasplugins}}
+        </div>
+
+        <div class="tsu-card">
+            <div class="tsu-card-head">
+                <div><h3 class="tsu-card-title">{{#str}} toppages, tool_speedup {{/str}}</h3><p class="tsu-card-sub">{{#str}} toppages_sub, tool_speedup {{/str}}</p></div>
+                <a class="tsu-btn tsu-btn-sm" href="{{pagesurl}}">{{#str}} viewall, tool_speedup {{/str}}</a>
+            </div>
+            <div class="tsu-table-wrap">
+                <table class="tsu-table">
+                    <thead><tr><th>{{#str}} col_page, tool_speedup {{/str}}</th><th class="num">{{#str}} col_requests, tool_speedup {{/str}}</th><th class="num">{{#str}} col_p50, tool_speedup {{/str}}</th><th class="num">{{#str}} col_p95, tool_speedup {{/str}}</th><th>{{#str}} col_share, tool_speedup {{/str}}</th></tr></thead>
+                    <tbody>
+                    {{#pages}}
+                    <tr>
+                        <td><a class="tsu-route" href="{{url}}">{{route}}</a></td>
+                        <td class="num">{{requests}}</td>
+                        <td class="num">{{p50}}</td>
+                        <td class="num strong tsu-tone-{{p95tone}}">{{p95}}</td>
+                        <td><div class="tsu-bar"><span style="width: {{bar}}%"></span></div><span class="tsu-meta">{{share}}</span></td>
+                    </tr>
+                    {{/pages}}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div class="tsu-grid tsu-aside">
+        <div class="tsu-card tsu-lift">
+            <h3 class="tsu-card-title">{{#str}} health_title, tool_speedup {{/str}}</h3>
+            <ul class="tsu-list tsu-section">
+                {{#health}}<li><span class="label">{{label}}</span><span class="value {{#ok}}ok{{/ok}}{{^ok}}bad{{/ok}}">{{value}}</span></li>{{/health}}
+            </ul>
+        </div>
+        <div class="tsu-card tsu-lift">
+            <h3 class="tsu-card-title">{{#str}} blind_title, tool_speedup {{/str}}</h3>
+            <p class="tsu-card-sub">{{#str}} blind_sub, tool_speedup {{/str}}</p>
+            <ul class="tsu-list tsu-blind tsu-section">{{#blindspots}}<li>{{text}}</li>{{/blindspots}}</ul>
+        </div>
+        <div class="tsu-card tsu-lift">
+            <h3 class="tsu-card-title">{{#str}} qc_title, tool_speedup {{/str}}</h3>
+            <p class="tsu-card-sub">{{#str}} qc_sub, tool_speedup {{/str}}</p>
+            <p class="tsu-section"><a class="tsu-btn tsu-btn-primary" href="{{quickcheckurl}}">{{#str}} runquickcheck, tool_speedup {{/str}}</a></p>
+        </div>
+    </div>
+</div>
+{{/hasdata}}

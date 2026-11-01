@@ -1,0 +1,34 @@
+{{!
+    This file is part of Moodle - https://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+}}
+{{!
+    @template tool_speedup/calltree_node
+
+    One node of a call tree, rendered recursively.
+
+    Example context (json):
+    {"label": "core_renderer::footer", "file": "lib/outputrenderers.php", "component": "core", "isplugin": false,
+     "ms": "120 ms", "self": "", "share": "12%", "width": 12, "children": [], "haschildren": false, "open": false}
+}}
+<details class="{{^haschildren}}leaf{{/haschildren}}" {{#open}}open{{/open}}>
+    <summary title="{{file}}">
+        <span class="fn {{#isplugin}}plugin{{/isplugin}}">{{label}}{{#isplugin}} · {{component}}{{/isplugin}}</span>
+        <span class="tsu-bar"><span style="width: {{width}}%"></span></span>
+        <span class="num">{{ms}}</span>
+        <span class="num tsu-meta">{{share}}</span>
+    </summary>
+    {{#children}}{{> tool_speedup/calltree_node }}{{/children}}
+</details>
