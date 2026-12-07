@@ -20,6 +20,7 @@ use tool_speedup\local\aggregator;
 use tool_speedup\local\analyser;
 use tool_speedup\local\histogram;
 
+#[\PHPUnit\Framework\Attributes\CoversClass(\tool_speedup\local\analyser::class)]
 /**
  * Tests for the analyser rules.
  *
@@ -27,8 +28,8 @@ use tool_speedup\local\histogram;
  * @category   test
  * @copyright  2026 LMS Hosting Services <https://lms-labs.com>
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ * @covers     \tool_speedup\local\analyser
  */
-#[\PHPUnit\Framework\Attributes\CoversClass(\tool_speedup\local\analyser::class)]
 final class analyser_test extends \advanced_testcase {
     /**
      * Treat the fake add-on used in these tests as installed.

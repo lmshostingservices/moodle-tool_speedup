@@ -18,6 +18,8 @@ namespace tool_speedup;
 
 use tool_speedup\local\security;
 
+#[\PHPUnit\Framework\Attributes\CoversClass(\tool_speedup\local\security::class)]
+#[\PHPUnit\Framework\Attributes\CoversClass(\tool_speedup\check\software::class)]
 /**
  * Tests for the PHP security and end-of-life check.
  *
@@ -25,9 +27,9 @@ use tool_speedup\local\security;
  * @category   test
  * @copyright  2026 LMS Hosting Services <https://lms-labs.com>
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ * @covers     \tool_speedup\local\security
+ * @covers     \tool_speedup\check\software
  */
-#[\PHPUnit\Framework\Attributes\CoversClass(\tool_speedup\local\security::class)]
-#[\PHPUnit\Framework\Attributes\CoversClass(\tool_speedup\check\software::class)]
 final class security_test extends \advanced_testcase {
     /**
      * Stored data as the scheduled task would save it.

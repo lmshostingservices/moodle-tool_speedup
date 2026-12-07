@@ -19,6 +19,8 @@ namespace tool_speedup;
 use tool_speedup\local\attribution;
 use tool_speedup\local\component_map;
 
+#[\PHPUnit\Framework\Attributes\CoversClass(\tool_speedup\local\attribution::class)]
+#[\PHPUnit\Framework\Attributes\CoversClass(\tool_speedup\local\component_map::class)]
 /**
  * Tests for component mapping and time attribution.
  *
@@ -26,9 +28,9 @@ use tool_speedup\local\component_map;
  * @category   test
  * @copyright  2026 LMS Hosting Services <https://lms-labs.com>
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ * @covers     \tool_speedup\local\attribution
+ * @covers     \tool_speedup\local\component_map
  */
-#[\PHPUnit\Framework\Attributes\CoversClass(\tool_speedup\local\attribution::class)]
-#[\PHPUnit\Framework\Attributes\CoversClass(\tool_speedup\local\component_map::class)]
 final class attribution_test extends \advanced_testcase {
     /**
      * A small hand-made directory map.

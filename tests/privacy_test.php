@@ -16,6 +16,7 @@
 
 namespace tool_speedup;
 
+#[\PHPUnit\Framework\Attributes\CoversClass(\tool_speedup\privacy\provider::class)]
 /**
  * Privacy provider tests.
  *
@@ -23,8 +24,8 @@ namespace tool_speedup;
  * @category   test
  * @copyright  2026 LMS Hosting Services <https://lms-labs.com>
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ * @covers     \tool_speedup\privacy\provider
  */
-#[\PHPUnit\Framework\Attributes\CoversClass(\tool_speedup\privacy\provider::class)]
 final class privacy_test extends \core_privacy\tests\provider_testcase {
     /**
      * The plugin declares that it stores no personal data, with an explanation.

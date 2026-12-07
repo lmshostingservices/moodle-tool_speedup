@@ -366,7 +366,6 @@ class report {
      *
      * @param string $key Item key.
      * @param bool $ok Whether it is fine.
-     * @param bool $required Whether Speed Up cannot work without it.
      * @return array
      */
     protected function plan_item(string $key, bool $ok): array {

@@ -20,6 +20,10 @@ use tool_speedup\local\aggregator;
 use tool_speedup\local\buffer;
 use tool_speedup\local\stats;
 
+#[\PHPUnit\Framework\Attributes\CoversClass(\tool_speedup\local\aggregator::class)]
+#[\PHPUnit\Framework\Attributes\CoversClass(\tool_speedup\local\stats::class)]
+#[\PHPUnit\Framework\Attributes\CoversClass(\tool_speedup\task\process_buffer::class)]
+#[\PHPUnit\Framework\Attributes\CoversClass(\tool_speedup\task\cleanup::class)]
 /**
  * Tests for folding measurements into statistics, and for the scheduled tasks.
  *
@@ -27,11 +31,11 @@ use tool_speedup\local\stats;
  * @category   test
  * @copyright  2026 LMS Hosting Services <https://lms-labs.com>
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ * @covers     \tool_speedup\local\aggregator
+ * @covers     \tool_speedup\local\stats
+ * @covers     \tool_speedup\task\process_buffer
+ * @covers     \tool_speedup\task\cleanup
  */
-#[\PHPUnit\Framework\Attributes\CoversClass(\tool_speedup\local\aggregator::class)]
-#[\PHPUnit\Framework\Attributes\CoversClass(\tool_speedup\local\stats::class)]
-#[\PHPUnit\Framework\Attributes\CoversClass(\tool_speedup\task\process_buffer::class)]
-#[\PHPUnit\Framework\Attributes\CoversClass(\tool_speedup\task\cleanup::class)]
 final class aggregator_test extends \advanced_testcase {
     /**
      * A measurement record like the recorder writes.

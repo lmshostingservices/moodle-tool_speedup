@@ -105,6 +105,7 @@ class buffer {
     /**
      * A key for this server and one of a fixed number of shards, so the number of files stays bounded.
      *
+     * @param int|null $shard Shard number to use, or null for the current process's shard.
      * @return string
      */
     protected static function process_key(?int $shard = null): string {

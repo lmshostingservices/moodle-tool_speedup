@@ -2,7 +2,11 @@
 
 **Find out exactly what is slowing your Moodle down, and which plugin is responsible.**
 
+## Summary
+
 Speed Up is a free Moodle admin tool from [LMS Labs](https://lms-labs.com) by LMS Hosting Services. It measures every real page request with very low overhead, attributes time to the plugin that caused it, checks your server configuration, and turns all of that into ranked findings with evidence, a fix, and a way to confirm the fix worked.
+
+## Description
 
 Speed Up is free forever, a gift to the Moodle community.
 

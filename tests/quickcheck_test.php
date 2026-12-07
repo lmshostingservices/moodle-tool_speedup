@@ -18,6 +18,9 @@ namespace tool_speedup;
 
 use tool_speedup\local\quickcheck;
 
+#[\PHPUnit\Framework\Attributes\CoversClass(\tool_speedup\local\quickcheck::class)]
+#[\PHPUnit\Framework\Attributes\CoversClass(\tool_speedup\local\environment::class)]
+#[\PHPUnit\Framework\Attributes\CoversClass(\tool_speedup\local\cachestats::class)]
 /**
  * Tests for Quick Check.
  *
@@ -25,10 +28,10 @@ use tool_speedup\local\quickcheck;
  * @category   test
  * @copyright  2026 LMS Hosting Services <https://lms-labs.com>
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ * @covers     \tool_speedup\local\quickcheck
+ * @covers     \tool_speedup\local\environment
+ * @covers     \tool_speedup\local\cachestats
  */
-#[\PHPUnit\Framework\Attributes\CoversClass(\tool_speedup\local\quickcheck::class)]
-#[\PHPUnit\Framework\Attributes\CoversClass(\tool_speedup\local\environment::class)]
-#[\PHPUnit\Framework\Attributes\CoversClass(\tool_speedup\local\cachestats::class)]
 final class quickcheck_test extends \advanced_testcase {
     /**
      * Medians and 95th percentiles are reported in milliseconds per operation.

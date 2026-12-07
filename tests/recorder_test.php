@@ -19,6 +19,9 @@ namespace tool_speedup;
 use tool_speedup\local\buffer;
 use tool_speedup\local\recorder;
 
+#[\PHPUnit\Framework\Attributes\CoversClass(\tool_speedup\local\recorder::class)]
+#[\PHPUnit\Framework\Attributes\CoversClass(\tool_speedup\local\buffer::class)]
+#[\PHPUnit\Framework\Attributes\CoversClass(\tool_speedup\local\paths::class)]
 /**
  * Tests for the request recorder and its buffer.
  *
@@ -26,10 +29,10 @@ use tool_speedup\local\recorder;
  * @category   test
  * @copyright  2026 LMS Hosting Services <https://lms-labs.com>
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ * @covers     \tool_speedup\local\recorder
+ * @covers     \tool_speedup\local\buffer
+ * @covers     \tool_speedup\local\paths
  */
-#[\PHPUnit\Framework\Attributes\CoversClass(\tool_speedup\local\recorder::class)]
-#[\PHPUnit\Framework\Attributes\CoversClass(\tool_speedup\local\buffer::class)]
-#[\PHPUnit\Framework\Attributes\CoversClass(\tool_speedup\local\paths::class)]
 final class recorder_test extends \advanced_testcase {
     /**
      * Excimer log entries are compacted into files, frames and stack counts without line numbers.

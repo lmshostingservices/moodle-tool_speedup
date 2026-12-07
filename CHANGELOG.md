@@ -2,6 +2,10 @@
 
 All notable changes to Speed Up are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [2.0.1] - 2026-12-07
+
+- Code-quality release: passes Moodle's plugin checks (coding style, documentation comments, stylesheet). No changes to features or settings.
+
 ## [v2.0.0] - 2026-11-01
 
 ### Added

@@ -18,6 +18,7 @@ namespace tool_speedup;
 
 use tool_speedup\local\histogram;
 
+#[\PHPUnit\Framework\Attributes\CoversClass(\tool_speedup\local\histogram::class)]
 /**
  * Tests for the response time histogram.
  *
@@ -25,8 +26,8 @@ use tool_speedup\local\histogram;
  * @category   test
  * @copyright  2026 LMS Hosting Services <https://lms-labs.com>
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ * @covers     \tool_speedup\local\histogram
  */
-#[\PHPUnit\Framework\Attributes\CoversClass(\tool_speedup\local\histogram::class)]
 final class histogram_test extends \basic_testcase {
     /**
      * Values land in the right bucket.

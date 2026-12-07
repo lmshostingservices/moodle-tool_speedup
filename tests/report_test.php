@@ -16,14 +16,6 @@
 
 namespace tool_speedup;
 
-/**
- * Tests for the Check API checks and the report pages.
- *
- * @package    tool_speedup
- * @category   test
- * @copyright  2026 LMS Hosting Services <https://lms-labs.com>
- * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
- */
 #[\PHPUnit\Framework\Attributes\CoversClass(\tool_speedup\check\opcache::class)]
 #[\PHPUnit\Framework\Attributes\CoversClass(\tool_speedup\check\cachestores::class)]
 #[\PHPUnit\Framework\Attributes\CoversClass(\tool_speedup\check\sessions::class)]
@@ -33,6 +25,23 @@ namespace tool_speedup;
 #[\PHPUnit\Framework\Attributes\CoversClass(\tool_speedup\output\report::class)]
 #[\PHPUnit\Framework\Attributes\CoversClass(\tool_speedup\output\promo::class)]
 #[\PHPUnit\Framework\Attributes\CoversClass(\tool_speedup\output\calltree::class)]
+/**
+ * Tests for the Check API checks and the report pages.
+ *
+ * @package    tool_speedup
+ * @category   test
+ * @copyright  2026 LMS Hosting Services <https://lms-labs.com>
+ * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ * @covers     \tool_speedup\check\opcache
+ * @covers     \tool_speedup\check\cachestores
+ * @covers     \tool_speedup\check\sessions
+ * @covers     \tool_speedup\check\productionsettings
+ * @covers     \tool_speedup\check\logstore
+ * @covers     \tool_speedup\check\recorder
+ * @covers     \tool_speedup\output\report
+ * @covers     \tool_speedup\output\promo
+ * @covers     \tool_speedup\output\calltree
+ */
 final class report_test extends \advanced_testcase {
     /**
      * Every check returns a valid result and appears in the performance overview.
