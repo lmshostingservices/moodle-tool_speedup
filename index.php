@@ -177,18 +177,7 @@ $PAGE->set_title(get_string('pagetitle', 'tool_speedup', get_string('view_' . $a
 $PAGE->add_body_class('tool-speedup-page');
 // Bring Speed Up's own navigation to the top of the screen on every page, below Moodle's fixed header,
 // so administrators never have to scroll past the admin menus to see the step they opened.
-$PAGE->requires->js_init_code("(function() {
-    if (window.location.hash) {
-        return;
-    }
-    var target = document.getElementById('tool-speedup');
-    if (!target) {
-        return;
-    }
-    var bar = document.querySelector('nav.navbar.fixed-top, .navbar.fixed-top');
-    var offset = (bar ? bar.getBoundingClientRect().height : 0) + 12;
-    window.scrollTo(0, Math.max(0, target.getBoundingClientRect().top + window.pageYOffset - offset));
-})();", true);
+$PAGE->requires->js_call_amd('tool_speedup/scroll', 'init');
 
 echo $OUTPUT->header();
 $shell = $report->shell($active);

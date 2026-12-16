@@ -2,6 +2,16 @@
 
 All notable changes to Speed Up are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [2.0.2] - 2026-12-16
+
+Moodle Marketplace review fixes (MMR-819). Nothing to do after upgrading.
+
+- The LMS Labs banner on Speed Up's pages is now off by default. Sites that already show it keep their choice; turn it on or off under Speed Up settings, "Show the LMS Labs banner".
+- The banner no longer links to LMS Labs pricing or sales pages. Its plugin links now open the LMS Labs page on the Moodle Marketplace, and the quick start has three steps instead of four.
+- Language strings are plain text with no PHP joins.
+- The default buffer folder is created through Moodle's File API (make_temp_directory).
+- The scroll-to-Speed-Up behaviour is now an AMD module (tool_speedup/scroll) instead of inline JavaScript.
+
 ## [2.0.1] - 2026-12-07
 
 - Code-quality release: passes Moodle's plugin checks (coding style, documentation comments, stylesheet). No changes to features or settings.

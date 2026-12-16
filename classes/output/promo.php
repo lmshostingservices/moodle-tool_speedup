@@ -30,17 +30,14 @@ class promo {
     /** @var string LMS Labs website. */
     public const WEBSITE = 'https://lms-labs.com';
 
-    /** @var string All LMS Labs plugins. */
-    public const PLUGINS = 'https://lms-labs.com/plugins';
-
-    /** @var string LMS Labs pricing. */
-    public const PRICING = 'https://lms-labs.com/pricing';
-
     /** @var string LMS Hosting Services YouTube channel. */
     public const YOUTUBE = 'https://www.youtube.com/@LMSHostingServices';
 
     /** @var string LMS Labs on the Moodle Marketplace. */
     public const MARKETPLACE = 'https://marketplace.moodle.com/user/31';
+
+    /** @var string All LMS Labs plugins: the Moodle Marketplace listing, never a vendor sales page. */
+    public const PLUGINS = self::MARKETPLACE;
 
     /** @var array Featured plugins: language string key => [illustration, documentation URL]. */
     public const FEATURED = [
@@ -57,8 +54,7 @@ class promo {
     public const STEPS = [
         'quicklinks' => 'https://lms-labs.com/docs/ai-dashboard-quick-links',
         'centralconfig' => 'https://lms-labs.com/docs/ai-central-config',
-        'credits' => self::PRICING,
-        'install' => 'https://lms-labs.com/plugins',
+        'install' => self::PLUGINS,
     ];
 
     /** @var int Number of LMS Labs plugins not shown as tiles. */
@@ -90,7 +86,7 @@ class promo {
             'website' => self::WEBSITE,
             'websitelabel' => preg_replace('~^https://~', '', self::WEBSITE),
             'plugins' => self::PLUGINS,
-            'pluginslabel' => preg_replace('~^https://~', '', self::PLUGINS),
+            'pluginslabel' => get_string('promo_marketplace', 'tool_speedup'),
             'youtube' => self::YOUTUBE,
             'marketplace' => self::MARKETPLACE,
             'tiles' => $tiles,

@@ -158,7 +158,7 @@ final class report_test extends \advanced_testcase {
     }
 
     /**
-     * The banner can be switched off.
+     * The banner is off by default and can be switched on, and it never links to a vendor sales page.
      */
     public function test_banner_setting(): void {
         global $PAGE;
@@ -166,9 +166,13 @@ final class report_test extends \advanced_testcase {
         $PAGE->set_url('/admin/tool/speedup/index.php');
         $output = $PAGE->get_renderer('core');
         $report = new \tool_speedup\output\report('overview', '7d', $output);
-        $this->assertNotEmpty($report->shell('overview')['banner']);
-        set_config('showbanner', 0, 'tool_speedup');
         $this->assertNull($report->shell('overview')['banner']);
+        set_config('showbanner', 1, 'tool_speedup');
+        $banner = $report->shell('overview')['banner'];
+        $this->assertNotEmpty($banner);
+        $links = json_encode(\tool_speedup\output\promo::banner($output, true), JSON_UNESCAPED_SLASHES);
+        $this->assertStringNotContainsString('lms-labs.com/pricing', $links);
+        $this->assertStringNotContainsString('lms-labs.com/plugins', $links);
     }
 
     /**

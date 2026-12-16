@@ -275,15 +275,24 @@ $string['pill_excimer_off_title'] = 'Install the free Excimer PHP extension so S
 $string['pill_excimer_on'] = 'Excimer on';
 $string['pill_excimer_on_title'] = 'The Excimer PHP extension is installed, so Speed Up can name the plugin that slows a page.';
 $string['plan_backtoplan'] = 'Back to your plan';
-$string['plan_check_cachestores_steps'] = 'Go to Site administration > Plugins > Caching > Configuration.' . "\n" . 'For each cache named in the evidence, click Edit mappings and choose your Redis store.||The busiest caches are the ones Speed Up lists. Map their "Primary" store to Redis and save. Leave the rest as they are.' . "\n" . 'Save, then reload this page.||If your local cache folder ($CFG->localcachedir) is on network storage, set it to a local disk folder in config.php.';
+$string['plan_check_cachestores_steps'] = 'Go to Site administration > Plugins > Caching > Configuration.
+For each cache named in the evidence, click Edit mappings and choose your Redis store.||The busiest caches are the ones Speed Up lists. Map their "Primary" store to Redis and save. Leave the rest as they are.
+Save, then reload this page.||If your local cache folder ($CFG->localcachedir) is on network storage, set it to a local disk folder in config.php.';
 $string['plan_check_cachestores_why'] = 'Busy caches are on file storage although a faster store is set up. Every page reads them many times.';
-$string['plan_check_logstore_steps'] = 'Go to Site administration > Plugins > Logging > Standard log.' . "\n" . 'Set "Keep logs for" to how long your organisation must keep them, for example 365 days.||RTOs often keep training records much longer, but those live in grades and completions, not in the standard log. Check your own record-keeping policy.' . "\n" . 'Save. Moodle removes old log rows a little each night.||The "Log table cleanup" scheduled task deletes old rows in small batches, so it never locks the site.';
+$string['plan_check_logstore_steps'] = 'Go to Site administration > Plugins > Logging > Standard log.
+Set "Keep logs for" to how long your organisation must keep them, for example 365 days.||RTOs often keep training records much longer, but those live in grades and completions, not in the standard log. Check your own record-keeping policy.
+Save. Moodle removes old log rows a little each night.||The "Log table cleanup" scheduled task deletes old rows in small batches, so it never locks the site.';
 $string['plan_check_logstore_why'] = 'A very large log table makes reports, cleanup and backups slow, and grows the database every day.';
-$string['plan_check_opcache_steps'] = 'Ask whoever manages your server to "turn on OPcache with enough memory for Moodle".||In the php.ini used by your web server, set: ;; opcache.enable=1 ;; opcache.memory_consumption=256 ;; opcache.max_accelerated_files=20000 ;; opcache.interned_strings_buffer=16 ;; Then restart PHP-FPM or Apache.' . "\n" . 'Come back here and reload this page.||OPcache keeps Moodle\'s code ready in memory so PHP does not re-read thousands of files on every page.';
+$string['plan_check_opcache_steps'] = 'Ask whoever manages your server to "turn on OPcache with enough memory for Moodle".||In the php.ini used by your web server, set: ;; opcache.enable=1 ;; opcache.memory_consumption=256 ;; opcache.max_accelerated_files=20000 ;; opcache.interned_strings_buffer=16 ;; Then restart PHP-FPM or Apache.
+Come back here and reload this page.||OPcache keeps Moodle\'s code ready in memory so PHP does not re-read thousands of files on every page.';
 $string['plan_check_opcache_why'] = 'Without a healthy OPcache, PHP compiles Moodle\'s code again on every request. This is the most common cause of a slow Moodle.';
-$string['plan_check_productionsettings_steps'] = 'Go to Site administration > Development > Debugging and set "Debug messages" to NONE.' . "\n" . 'Turn off "Theme designer mode" in Appearance > Advanced theme settings.' . "\n" . 'Make sure "Cache JavaScript" is on, on the same page.' . "\n" . 'If a setting will not change, it is fixed in config.php: ask whoever manages your server.||Look for lines like $CFG->debug or $CFG->themedesignermode in config.php and remove them.';
+$string['plan_check_productionsettings_steps'] = 'Go to Site administration > Development > Debugging and set "Debug messages" to NONE.
+Turn off "Theme designer mode" in Appearance > Advanced theme settings.
+Make sure "Cache JavaScript" is on, on the same page.
+If a setting will not change, it is fixed in config.php: ask whoever manages your server.||Look for lines like $CFG->debug or $CFG->themedesignermode in config.php and remove them.';
 $string['plan_check_productionsettings_why'] = 'Developer settings that are fine on a test site slow every page on a live one.';
-$string['plan_check_sessions_steps'] = 'Ask whoever manages your server to "move Moodle sessions to Redis".||In config.php: ;; $CFG->session_handler_class = \'\\core\\session\\redis\'; ;; $CFG->session_redis_host = \'127.0.0.1\'; ;; No Redis? Database sessions are the next best choice: ;; $CFG->session_handler_class = \'\\core\\session\\database\';' . "\n" . 'Do it at a quiet time: everyone is logged out once.||Test the change on a copy of the site first if you can.';
+$string['plan_check_sessions_steps'] = 'Ask whoever manages your server to "move Moodle sessions to Redis".||In config.php: ;; $CFG->session_handler_class = \'\\core\\session\\redis\'; ;; $CFG->session_redis_host = \'127.0.0.1\'; ;; No Redis? Database sessions are the next best choice: ;; $CFG->session_handler_class = \'\\core\\session\\database\';
+Do it at a quiet time: everyone is logged out once.||Test the change on a copy of the site first if you can.';
 $string['plan_check_sessions_why'] = 'Session storage decides how quickly each request can start and how long other tabs wait.';
 $string['plan_check_verify'] = 'Reload this page: the fix disappears from the list. The matching check in Site administration > Reports > Performance overview turns green.';
 $string['plan_checkagain'] = 'Check again';
@@ -303,17 +312,23 @@ $string['plan_howtofix'] = 'How to fix';
 $string['plan_item_cron'] = 'Cron processing the data';
 $string['plan_item_cron_no'] = 'Not yet';
 $string['plan_item_cron_ok'] = 'Running';
-$string['plan_item_cron_steps'] = 'Ask whoever manages your server to "run Moodle cron every minute".||On Linux, add this line to the web server user\'s crontab (for example: sudo crontab -u www-data -e): ;; * * * * * php /path/to/moodle/admin/cli/cron.php >/dev/null ;; Moodle\'s guide explains other systems and hosting panels.' . "\n" . 'Open a few pages of your site.||Speed Up only measures real page loads, so it needs a few to start.' . "\n" . 'Wait two minutes, then click Check again.';
+$string['plan_item_cron_steps'] = 'Ask whoever manages your server to "run Moodle cron every minute".||On Linux, add this line to the web server user\'s crontab (for example: sudo crontab -u www-data -e): ;; * * * * * php /path/to/moodle/admin/cli/cron.php >/dev/null ;; Moodle\'s guide explains other systems and hosting panels.
+Open a few pages of your site.||Speed Up only measures real page loads, so it needs a few to start.
+Wait two minutes, then click Check again.';
 $string['plan_item_cron_why'] = 'Moodle\'s cron turns the timings into reports every minute.';
 $string['plan_item_excimer'] = 'Plugin attribution (Excimer)';
 $string['plan_item_excimer_no'] = 'Not installed';
 $string['plan_item_excimer_ok'] = 'Installed';
-$string['plan_item_excimer_steps'] = 'Ask whoever manages your server to "install the Excimer PHP extension and restart PHP".||Ubuntu or Debian (match the number to your PHP version): ;; sudo apt install php8.3-excimer ;; sudo systemctl restart php8.3-fpm ;; Other Linux: sudo pecl install excimer, add extension=excimer.so to php.ini, then restart PHP.' . "\n" . 'Wait a minute, then click Check again.' . "\n" . 'No server access? You can skip this. Speed Up still measures pages, the database, tasks and security. It just cannot name the plugin.||Excimer is free and open source, made by the Wikimedia Foundation and used on Wikipedia\'s live servers. It works with every Moodle version because it is part of PHP, not a Moodle plugin.';
+$string['plan_item_excimer_steps'] = 'Ask whoever manages your server to "install the Excimer PHP extension and restart PHP".||Ubuntu or Debian (match the number to your PHP version): ;; sudo apt install php8.3-excimer ;; sudo systemctl restart php8.3-fpm ;; Other Linux: sudo pecl install excimer, add extension=excimer.so to php.ini, then restart PHP.
+Wait a minute, then click Check again.
+No server access? You can skip this. Speed Up still measures pages, the database, tasks and security. It just cannot name the plugin.||Excimer is free and open source, made by the Wikimedia Foundation and used on Wikipedia\'s live servers. It works with every Moodle version because it is part of PHP, not a Moodle plugin.';
 $string['plan_item_excimer_why'] = 'A free PHP extension from the Wikimedia Foundation. It lets Speed Up name the plugin that slows a page. Without it, everything else still works.';
 $string['plan_item_recording'] = 'Recording';
 $string['plan_item_recording_no'] = 'Off or paused';
 $string['plan_item_recording_ok'] = 'On';
-$string['plan_item_recording_steps'] = 'Click Settings at the top of this page.||Speed Up settings live under Site administration > Plugins > Admin tools > Speed Up settings.' . "\n" . 'Turn on "Recording" and click Save changes.' . "\n" . 'If it still says paused, fix cron below. Recording starts again by itself.||Recording pauses when its storage fills up because cron stopped processing it. This protects your server\'s disk.';
+$string['plan_item_recording_steps'] = 'Click Settings at the top of this page.||Speed Up settings live under Site administration > Plugins > Admin tools > Speed Up settings.
+Turn on "Recording" and click Save changes.
+If it still says paused, fix cron below. Recording starts again by itself.||Recording pauses when its storage fills up because cron stopped processing it. This protects your server\'s disk.';
 $string['plan_item_recording_why'] = 'Speed Up times every page load in the background.';
 $string['plan_keep'] = 'Leave this alone';
 $string['plan_learn'] = 'What is this?';
@@ -327,15 +342,20 @@ $string['plan_next4'] = 'Next: see your fixes';
 $string['plan_nextfix'] = 'Next fix';
 $string['plan_prevfix'] = 'Previous';
 $string['plan_priority'] = 'Fix {$a}';
-$string['plan_qc_cache_steps'] = 'Ask whoever manages your server to set up Redis for Moodle\'s cache.||Install Redis, add a Redis store in Site administration > Plugins > Caching > Configuration, and map the application cache to it. If Redis is already used, check it runs close to Moodle and is not short of memory.' . "\n" . 'Run Quick Check again after any change.';
+$string['plan_qc_cache_steps'] = 'Ask whoever manages your server to set up Redis for Moodle\'s cache.||Install Redis, add a Redis store in Site administration > Plugins > Caching > Configuration, and map the application cache to it. If Redis is already used, check it runs close to Moodle and is not short of memory.
+Run Quick Check again after any change.';
 $string['plan_qc_cache_why'] = 'Moodle\'s application cache is used many times on every page.';
-$string['plan_qc_dbread_steps'] = 'Ask whoever manages your server to check the database server\'s speed and location.||The database should be in the same data centre as the web server, ideally on the same private network. Check its CPU and memory at busy times, and give the buffer cache enough memory (shared_buffers on PostgreSQL, innodb_buffer_pool_size on MySQL and MariaDB).' . "\n" . 'Run Quick Check again after any change.';
+$string['plan_qc_dbread_steps'] = 'Ask whoever manages your server to check the database server\'s speed and location.||The database should be in the same data centre as the web server, ideally on the same private network. Check its CPU and memory at busy times, and give the buffer cache enough memory (shared_buffers on PostgreSQL, innodb_buffer_pool_size on MySQL and MariaDB).
+Run Quick Check again after any change.';
 $string['plan_qc_dbread_why'] = 'Every page makes dozens of database calls, so a slow round trip adds up quickly.';
-$string['plan_qc_dbwrite_steps'] = 'Ask whoever manages your server to check the database disk.||Every save waits for the database disk to confirm the write. SSD or NVMe disks are strongly recommended. Look for an IOPS limit on cloud volumes, and for backups running during the day.' . "\n" . 'Run Quick Check again after any change.';
+$string['plan_qc_dbwrite_steps'] = 'Ask whoever manages your server to check the database disk.||Every save waits for the database disk to confirm the write. SSD or NVMe disks are strongly recommended. Look for an IOPS limit on cloud volumes, and for backups running during the day.
+Run Quick Check again after any change.';
 $string['plan_qc_dbwrite_why'] = 'Slow commits make every save, grade and log entry slow.';
-$string['plan_qc_http_steps'] = 'Open Quick Check\'s results and look at the list of redirects.||Every extra hop (http to https, a missing slash, single sign-on) adds a full round trip. Make $CFG->wwwroot in config.php match the address people actually type, and check any proxy or load balancer in front of Moodle.' . "\n" . 'Run Quick Check again after any change.';
+$string['plan_qc_http_steps'] = 'Open Quick Check\'s results and look at the list of redirects.||Every extra hop (http to https, a missing slash, single sign-on) adds a full round trip. Make $CFG->wwwroot in config.php match the address people actually type, and check any proxy or load balancer in front of Moodle.
+Run Quick Check again after any change.';
 $string['plan_qc_http_why'] = 'This is how long the login page takes over the network, before any user code runs.';
-$string['plan_qc_storage_steps'] = 'Ask whoever manages your server where this folder is stored.||Quick Check shows the file system. Network storage (NFS, SMB, cloud file shares) is much slower than local disk. Move $CFG->localcachedir and $CFG->tempdir to local disk in config.php, and ask your host about faster storage for the data folder.' . "\n" . 'Run Quick Check again after any change.';
+$string['plan_qc_storage_steps'] = 'Ask whoever manages your server where this folder is stored.||Quick Check shows the file system. Network storage (NFS, SMB, cloud file shares) is much slower than local disk. Move $CFG->localcachedir and $CFG->tempdir to local disk in config.php, and ask your host about faster storage for the data folder.
+Run Quick Check again after any change.';
 $string['plan_qc_storage_why'] = 'Moodle reads and writes files in these folders on almost every page.';
 $string['plan_qc_title'] = '{$a->name} is slow ({$a->ms})';
 $string['plan_qc_verify'] = 'Run Quick Check again: this result should be rated good or fair.';
@@ -437,15 +457,13 @@ $string['promo_plugin_interactivevideo'] = 'AI Interactive Video';
 $string['promo_plugin_knowledgecheck'] = 'AI Knowledge Check';
 $string['promo_plugin_learningactivities'] = 'AI Learning Activities';
 $string['promo_plugin_visuallearning'] = 'AI Visual Learning';
-$string['promo_quickstart'] = 'Start with LMS Labs in 4 steps';
+$string['promo_quickstart'] = 'Start with LMS Labs in 3 steps';
 $string['promo_quickstart_sub'] = 'From the makers of Speed Up';
 $string['promo_seeall'] = 'See them all →';
 $string['promo_step_centralconfig'] = 'Install Central Config';
 $string['promo_step_centralconfig_desc'] = 'Free. Connects your site to LMS Labs once.';
-$string['promo_step_credits'] = 'Buy credits';
-$string['promo_step_credits_desc'] = 'Pay as you go for the AI features you use.';
 $string['promo_step_install'] = 'Install plugins';
-$string['promo_step_install_desc'] = 'Pick any plugin straight from Quick Links.';
+$string['promo_step_install_desc'] = 'Pick any plugin straight from Quick Links or the Moodle Marketplace.';
 $string['promo_step_quicklinks'] = 'Download Quick Links';
 $string['promo_step_quicklinks_desc'] = 'Free dashboard block that finds and opens every LMS Labs plugin.';
 $string['promo_strip'] = '<strong>Speed Up is free forever, from LMS Labs.</strong> Explore 76 more Moodle plugins from the same team.';
@@ -480,109 +498,138 @@ $string['route_owners'] = 'Who uses the time on this page';
 $string['route_owners_sub'] = 'Components that own the time on this page, from {$a} profiled requests.';
 $string['rule_adhoc_backlog_fix'] = 'Check that cron runs every minute and that enough cron processes run in parallel ("Maximum concurrent ad hoc tasks"). Look at the largest queues for a task that fails or runs very long.';
 $string['rule_adhoc_backlog_keep'] = 'Do not delete queued tasks: they include emails, grade updates and course backups users are waiting for.';
-$string['rule_adhoc_backlog_steps'] = 'Check that cron runs every minute (step 1 shows this).' . "\n" . 'Go to Site administration > Server > Tasks > Tasks processing and raise "Maximum concurrent ad hoc tasks" a little.||Only if the server has spare CPU. Each extra runner works on the queue in parallel.' . "\n" . 'Open All reports > Background tasks to see which task has the biggest queue.';
+$string['rule_adhoc_backlog_steps'] = 'Check that cron runs every minute (step 1 shows this).
+Go to Site administration > Server > Tasks > Tasks processing and raise "Maximum concurrent ad hoc tasks" a little.||Only if the server has spare CPU. Each extra runner works on the queue in parallel.
+Open All reports > Background tasks to see which task has the biggest queue.';
 $string['rule_adhoc_backlog_summary'] = 'Background work is waiting {$a->age} to start. Users notice this as late emails, slow course copies and grades that do not appear.';
 $string['rule_adhoc_backlog_title'] = '{$a->count} background tasks are queued';
 $string['rule_adhoc_backlog_verify'] = 'The oldest waiting task should drop below a few minutes.';
 $string['rule_data_dropped_fix'] = 'Make sure cron runs every minute. Speed Up processes its buffer in a scheduled task.';
 $string['rule_data_dropped_keep'] = 'Keep the buffer limit: it protects your disk when cron stops.';
-$string['rule_data_dropped_steps'] = 'Check that cron runs every minute (step 1 shows this).' . "\n" . 'If your site is very busy, lower "Record requests" in Speed Up settings.';
+$string['rule_data_dropped_steps'] = 'Check that cron runs every minute (step 1 shows this).
+If your site is very busy, lower "Record requests" in Speed Up settings.';
 $string['rule_data_dropped_summary'] = 'Speed Up discarded {$a->size} of measurements because its scheduled task did not run in time. Reports have gaps.';
 $string['rule_data_dropped_title'] = 'Some measurements were lost';
 $string['rule_data_dropped_verify'] = 'The "Last processed" time on the overview stays within a few minutes.';
 $string['rule_failing_task_fix'] = 'Open the task log for this task to see the error, and fix the cause rather than resetting the retry delay.';
 $string['rule_failing_task_keep'] = 'Keep the task enabled unless you know it is safe to stop.';
-$string['rule_failing_task_steps'] = 'Open All reports > Background tasks and click Task logs.' . "\n" . 'Read the error for this task and fix the cause.||Common causes: a missing setting, an expired API key or password, or a plugin that was removed but left its task behind.' . "\n" . 'Run the task again from Scheduled tasks to check it works.';
+$string['rule_failing_task_steps'] = 'Open All reports > Background tasks and click Task logs.
+Read the error for this task and fix the cause.||Common causes: a missing setting, an expired API key or password, or a plugin that was removed but left its task behind.
+Run the task again from Scheduled tasks to check it works.';
 $string['rule_failing_task_summary'] = 'This task keeps failing and Moodle has delayed its next try by {$a->delay}.';
 $string['rule_failing_task_title'] = 'Task failing: {$a->task}';
 $string['rule_failing_task_verify'] = 'The task runs successfully and its retry delay returns to zero.';
 $string['rule_heavy_queries_fix'] = 'This usually means data is read one record at a time in a loop. Check the biggest contributors ({$a->owners}) and ask their developers to load records in batches.';
 $string['rule_heavy_queries_keep'] = 'Do not add database indexes without reviewing the actual query plan.';
-$string['rule_heavy_queries_steps'] = 'Click Evidence below to see which plugins make the calls.||The biggest contributors: {$a->owners}.' . "\n" . 'Check those plugins for updates.' . "\n" . 'Still high? Send this page to their developers.||This many database calls usually means records are loaded one at a time in a loop. It is an easy fix for a developer.';
+$string['rule_heavy_queries_steps'] = 'Click Evidence below to see which plugins make the calls.||The biggest contributors: {$a->owners}.
+Check those plugins for updates.
+Still high? Send this page to their developers.||This many database calls usually means records are loaded one at a time in a loop. It is an easy fix for a developer.';
 $string['rule_heavy_queries_summary'] = 'Each request to {$a->route} runs about {$a->queries} database queries on average.';
 $string['rule_heavy_queries_title'] = 'Very many queries on {$a->route}';
 $string['rule_heavy_queries_verify'] = 'Queries per request on this page should drop sharply after the fix.';
 $string['rule_high_memory_fix'] = 'Large memory use limits how many PHP workers fit on the server. Check what this page loads, for example a very large course, report or file.';
 $string['rule_high_memory_keep'] = 'Do not just raise memory_limit for every request.';
-$string['rule_high_memory_steps'] = 'Click Evidence below to see which page uses the memory.' . "\n" . 'Check that page for very large courses, reports or files.||Each PHP worker can only use so much memory (memory_limit). Pages that use a lot limit how many users the server can serve at once.';
+$string['rule_high_memory_steps'] = 'Click Evidence below to see which page uses the memory.
+Check that page for very large courses, reports or files.||Each PHP worker can only use so much memory (memory_limit). Pages that use a lot limit how many users the server can serve at once.';
 $string['rule_high_memory_summary'] = 'At least one request to {$a->route} used {$a->memory}.';
 $string['rule_high_memory_title'] = 'High memory use on {$a->route}';
 $string['rule_high_memory_verify'] = 'Peak memory for this page drops on the pages report.';
 $string['rule_php_security_distro_fix'] = 'Install your distribution\'s pending updates (for example "apt update && apt upgrade") and check its security notices for PHP. If your PHP packages are no longer updated, move to a supported release.';
 $string['rule_php_security_distro_keep'] = 'Do not replace distribution PHP with a different build just because the version number is lower.';
-$string['rule_php_security_distro_steps'] = 'Ask whoever manages your server to "install the latest system updates".||Ubuntu or Debian: sudo apt update && sudo apt upgrade, then restart PHP-FPM or Apache.' . "\n" . 'If your system no longer gets PHP updates, plan a move to a supported version.||Ubuntu and Debian fix security problems without changing the PHP version number, so Speed Up cannot be sure from the number alone.';
+$string['rule_php_security_distro_steps'] = 'Ask whoever manages your server to "install the latest system updates".||Ubuntu or Debian: sudo apt update && sudo apt upgrade, then restart PHP-FPM or Apache.
+If your system no longer gets PHP updates, plan a move to a supported version.||Ubuntu and Debian fix security problems without changing the PHP version number, so Speed Up cannot be sure from the number alone.';
 $string['rule_php_security_distro_summary'] = 'Upstream PHP has security releases newer than {$a->version} ({$a->fixes}). Your PHP is packaged by {$a->distro}, which usually adds these fixes without changing the version number.';
 $string['rule_php_security_distro_title'] = 'Confirm PHP {$a->version} has the latest security patches';
 $string['rule_php_security_distro_verify'] = 'Your package manager reports no pending PHP updates, and the distribution still supports your release.';
 $string['rule_php_security_fix'] = 'Update PHP to the latest {$a->latest} release of your branch (ask your host if you do not manage the server), then restart the web server and PHP-FPM.';
 $string['rule_php_security_keep'] = 'Stay on the same PHP branch: a patch release does not change PHP features, so Moodle and its plugins keep working.';
-$string['rule_php_security_steps'] = 'Ask whoever manages your server to "update PHP to the latest {$a->latest} release".||This is a patch update within your PHP version, so Moodle keeps working. Then restart PHP-FPM or Apache.' . "\n" . 'Come back and click Check now on All reports > Security.';
+$string['rule_php_security_steps'] = 'Ask whoever manages your server to "update PHP to the latest {$a->latest} release".||This is a patch update within your PHP version, so Moodle keeps working. Then restart PHP-FPM or Apache.
+Come back and click Check now on All reports > Security.';
 $string['rule_php_security_summary'] = 'PHP has released security fixes for your branch that this site does not have: {$a->fixes}.';
 $string['rule_php_security_title'] = 'PHP {$a->version} is missing security fixes';
 $string['rule_php_security_verify'] = 'Click "Check now" on the Security page: the PHP row should show "Supported".';
 $string['rule_plugin_cost_fix'] = 'Open the plugin\'s details to see the pages and the entry point ({$a->entry}). Check for an update, review its settings, or contact its developer with this evidence. If you do not need it on every page, turn off that feature.';
 $string['rule_plugin_cost_keep'] = 'Do not uninstall a plugin only on this evidence: test the change on a copy of your site first.';
-$string['rule_plugin_cost_steps'] = 'Check for an update to this plugin: Site administration > Plugins > Plugins overview > Check for available updates.' . "\n" . 'Look through the plugin\'s settings and turn off features you do not need.||The evidence shows where its code starts ({$a->entry}) and which pages it slows.' . "\n" . 'Still slow? Send this page to the plugin\'s developer.||Click Evidence below and then View details: the developer can see exactly which function costs the time.' . "\n" . 'Don\'t need it? Disable it on a test copy of your site first, then on the live site.';
+$string['rule_plugin_cost_steps'] = 'Check for an update to this plugin: Site administration > Plugins > Plugins overview > Check for available updates.
+Look through the plugin\'s settings and turn off features you do not need.||The evidence shows where its code starts ({$a->entry}) and which pages it slows.
+Still slow? Send this page to the plugin\'s developer.||Click Evidence below and then View details: the developer can see exactly which function costs the time.
+Don\'t need it? Disable it on a test copy of your site first, then on the live site.';
 $string['rule_plugin_cost_summary'] = 'Averaged over all profiled requests, {$a->name} adds {$a->ms} ms to every request.';
 $string['rule_plugin_cost_title'] = '{$a->name} adds {$a->ms} ms per request';
 $string['rule_plugin_cost_verify'] = 'After the change, "Adds per request" for this plugin should fall on the plugins report.';
 $string['rule_plugin_http_fix'] = 'The plugin waits for another server while the page loads. Ask its developer to cache the answer, set short timeouts or move the call to a background task.';
 $string['rule_plugin_http_keep'] = 'Keep the integration itself working; only the timing of the call needs to change.';
-$string['rule_plugin_http_steps'] = 'Open the plugin\'s settings and look for a cache time or refresh interval. Make it longer.' . "\n" . 'Still slow? Send this page to the plugin\'s developer.||The plugin waits for another website while your page loads. The fix in code is to cache the answer, use a short timeout, or fetch it in a background task.' . "\n" . 'If it is on your dashboard and you can live without it, remove it from the dashboard.';
+$string['rule_plugin_http_steps'] = 'Open the plugin\'s settings and look for a cache time or refresh interval. Make it longer.
+Still slow? Send this page to the plugin\'s developer.||The plugin waits for another website while your page loads. The fix in code is to cache the answer, use a short timeout, or fetch it in a background task.
+If it is on your dashboard and you can live without it, remove it from the dashboard.';
 $string['rule_plugin_http_summary'] = 'On {$a->route}, {$a->name} spends about {$a->ms} ms per request waiting for an external service.';
 $string['rule_plugin_http_title'] = '{$a->name} waits on an external service during page loads';
 $string['rule_plugin_http_verify'] = 'External calls for this plugin should drop to near zero during page loads.';
 $string['rule_queue_time_fix'] = 'All PHP workers are busy, so new requests wait. If the server has spare CPU and memory, allow more PHP-FPM workers; if CPU is already busy, more workers will not help.';
 $string['rule_queue_time_keep'] = 'Keep worker limits within the server\'s memory: workers × memory per worker must fit.';
-$string['rule_queue_time_steps'] = 'Ask whoever manages your server whether it has spare CPU and memory at busy times.' . "\n" . 'If it does, ask them to "allow more PHP-FPM workers".||Raise pm.max_children in the PHP-FPM pool, then restart PHP-FPM. Each worker needs memory, so check free memory first.' . "\n" . 'If it does not, fix the slowest plugins and pages in this list first.';
+$string['rule_queue_time_steps'] = 'Ask whoever manages your server whether it has spare CPU and memory at busy times.
+If it does, ask them to "allow more PHP-FPM workers".||Raise pm.max_children in the PHP-FPM pool, then restart PHP-FPM. Each worker needs memory, so check free memory first.
+If it does not, fix the slowest plugins and pages in this list first.';
 $string['rule_queue_time_summary'] = 'Requests wait about {$a->ms} ms in the web server before PHP starts.';
 $string['rule_queue_time_title'] = 'Requests are queuing for PHP';
 $string['rule_queue_time_verify'] = 'Average queue time drops below 20 ms at busy times.';
 $string['rule_self_overhead_fix'] = 'Lower "Profile requests", or raise the sampling interval, in Speed Up\'s settings.';
 $string['rule_self_overhead_keep'] = 'Recording itself is very light; profiling is what costs time.';
-$string['rule_self_overhead_steps'] = 'Open Speed Up settings.' . "\n" . 'Lower "Profile requests" from 5% to 2%.' . "\n" . 'Check this page again tomorrow.';
+$string['rule_self_overhead_steps'] = 'Open Speed Up settings.
+Lower "Profile requests" from 5% to 2%.
+Check this page again tomorrow.';
 $string['rule_self_overhead_summary'] = 'Speed Up adds {$a->ms} ms to an average request, more than its target of 2 ms.';
 $string['rule_self_overhead_title'] = 'Speed Up\'s own cost is higher than expected';
 $string['rule_self_overhead_verify'] = '"Speed Up\'s own cost" on the overview drops.';
 $string['rule_server_errors_fix'] = 'Turn on debugging briefly on a test copy or check the web server error log for this page.';
 $string['rule_server_errors_keep'] = 'Do not show debugging messages to users on the live site.';
-$string['rule_server_errors_steps'] = 'Ask whoever manages your server to look at the PHP error log at the times shown in the evidence.' . "\n" . 'If the error comes from a plugin, update it or send the error to its developer.||On a test copy, turn on debugging (Site administration > Development > Debugging) and open the page to see the full error.';
+$string['rule_server_errors_steps'] = 'Ask whoever manages your server to look at the PHP error log at the times shown in the evidence.
+If the error comes from a plugin, update it or send the error to its developer.||On a test copy, turn on debugging (Site administration > Development > Debugging) and open the page to see the full error.';
 $string['rule_server_errors_summary'] = '{$a->rate}% of requests to {$a->route} end in a server error.';
 $string['rule_server_errors_title'] = 'Server errors on {$a->route}';
 $string['rule_server_errors_verify'] = 'The error rate for this page falls to zero.';
 $string['rule_session_wait_fix'] = 'A user\'s requests take turns to use their session. Find what keeps the session busy on the most affected pages ({$a->routes}). Redis or database sessions make each turn faster.';
 $string['rule_session_wait_keep'] = 'Do not shorten session lock timeouts: that turns waiting into errors.';
-$string['rule_session_wait_steps'] = 'Ask whoever manages your server to "move Moodle sessions to Redis".||Each user\'s requests take turns to use their session. Redis makes each turn much shorter. In config.php: $CFG->session_handler_class = \'\\core\\session\\redis\';' . "\n" . 'If one plugin page is in the evidence for a long time, send this page to its developer.||The pages affected: {$a->routes}. The developer can release the session early with \\core\\session\\manager::write_close().';
+$string['rule_session_wait_steps'] = 'Ask whoever manages your server to "move Moodle sessions to Redis".||Each user\'s requests take turns to use their session. Redis makes each turn much shorter. In config.php: $CFG->session_handler_class = \'\\core\\session\\redis\';
+If one plugin page is in the evidence for a long time, send this page to its developer.||The pages affected: {$a->routes}. The developer can release the session early with \\core\\session\\manager::write_close().';
 $string['rule_session_wait_summary'] = '{$a->rate}% of requests waited over half a second for the same user\'s other requests to finish.';
 $string['rule_session_wait_title'] = 'Requests wait for each other';
 $string['rule_session_wait_verify'] = 'The share of requests waiting over 0.5 s falls on the overview.';
 $string['rule_slow_page_fix'] = 'Open the page to see which components use its time ({$a->owners}) and view the slowest requests\' call trees.';
 $string['rule_slow_page_keep'] = 'Compare the same page and user type before and after any change.';
-$string['rule_slow_page_steps'] = 'Click Evidence below, then View details to open this page\'s report.' . "\n" . 'Look at which plugin uses most of the time.||Components using the time: {$a->owners}. If one plugin owns most of it, its own fix is in this list.' . "\n" . 'If it is a Moodle page on one big course, check that course for very large files or activities.';
+$string['rule_slow_page_steps'] = 'Click Evidence below, then View details to open this page\'s report.
+Look at which plugin uses most of the time.||Components using the time: {$a->owners}. If one plugin owns most of it, its own fix is in this list.
+If it is a Moodle page on one big course, check that course for very large files or activities.';
 $string['rule_slow_page_summary'] = 'The slowest 5% of requests to {$a->route} take {$a->p95} s or more.';
 $string['rule_slow_page_title'] = 'Slow page: {$a->route}';
 $string['rule_slow_page_verify'] = 'The slowest 5% time for this page drops on the pages report.';
 $string['rule_slow_startup_fix'] = 'Every request takes a long time before the page code runs. Check OPcache and the cache stores in Site administration > Reports > Performance overview.';
 $string['rule_slow_startup_keep'] = 'Do not purge all caches to try to fix this; that makes start-up slower until they rebuild.';
-$string['rule_slow_startup_steps'] = 'Look at the other fixes in this list first, especially OPcache and caches.' . "\n" . 'Run Quick Check and fix any result rated poor.||Slow start-up happens before any page code runs: loading Moodle\'s code (OPcache), its configuration and caches (storage and Redis).';
+$string['rule_slow_startup_steps'] = 'Look at the other fixes in this list first, especially OPcache and caches.
+Run Quick Check and fix any result rated poor.||Slow start-up happens before any page code runs: loading Moodle\'s code (OPcache), its configuration and caches (storage and Redis).';
 $string['rule_slow_startup_summary'] = 'Moodle takes about {$a->ms} ms to start on each request, before any page code runs.';
 $string['rule_slow_startup_title'] = 'Every request starts slowly';
 $string['rule_slow_startup_verify'] = 'Average start-up time on the overview falls below 100 ms.';
 $string['rule_slow_task_fix'] = 'Check the task log for what the task processes. Very long runs hold resources and can delay other tasks.';
 $string['rule_slow_task_keep'] = 'Some tasks are long by nature, such as large backups. Schedule those outside busy hours.';
-$string['rule_slow_task_steps'] = 'Open All reports > Background tasks and click Task logs to see what the task does.' . "\n" . 'Look at its settings for batch sizes or schedules, and move heavy tasks to quiet hours.' . "\n" . 'If a plugin\'s task is slow every time, tell its developer.';
+$string['rule_slow_task_steps'] = 'Open All reports > Background tasks and click Task logs to see what the task does.
+Look at its settings for batch sizes or schedules, and move heavy tasks to quiet hours.
+If a plugin\'s task is slow every time, tell its developer.';
 $string['rule_slow_task_summary'] = 'The longest run of this scheduled task took {$a->max}.';
 $string['rule_slow_task_title'] = 'Long-running task: {$a->task}';
 $string['rule_slow_task_verify'] = 'The longest run time falls on the background tasks report.';
 $string['rule_software_eol_fix'] = 'Plan an upgrade to a supported version. Check Moodle\'s environment requirements first (Site administration > Server > Environment).';
 $string['rule_software_eol_keep'] = 'Test the upgrade on a copy of the site before changing the live site.';
-$string['rule_software_eol_steps'] = 'Plan an upgrade with whoever manages your server.' . "\n" . 'Test the upgrade on a copy of your site first.||Check what the new version needs in Site administration > Server > Environment.' . "\n" . 'Upgrade the live site at a quiet time, with a full backup.';
+$string['rule_software_eol_steps'] = 'Plan an upgrade with whoever manages your server.
+Test the upgrade on a copy of your site first.||Check what the new version needs in Site administration > Server > Environment.
+Upgrade the live site at a quiet time, with a full backup.';
 $string['rule_software_eol_summary'] = '{$a->name} {$a->version} stopped receiving security fixes on {$a->eol}.';
 $string['rule_software_eol_title'] = '{$a->name} {$a->version} is past its end of life';
 $string['rule_software_eol_verify'] = 'The Security page shows the new version as supported.';
 $string['rule_software_eolsoon_fix'] = 'Schedule an upgrade before {$a->eol}. Check Moodle\'s environment requirements first.';
 $string['rule_software_eolsoon_keep'] = 'Test the upgrade on a copy of the site before changing the live site.';
-$string['rule_software_eolsoon_steps'] = 'Book the upgrade before {$a->eol}.' . "\n" . 'Test the upgrade on a copy of your site first.||Check what the new version needs in Site administration > Server > Environment.';
+$string['rule_software_eolsoon_steps'] = 'Book the upgrade before {$a->eol}.
+Test the upgrade on a copy of your site first.||Check what the new version needs in Site administration > Server > Environment.';
 $string['rule_software_eolsoon_summary'] = '{$a->name} {$a->version} stops receiving security fixes on {$a->eol}.';
 $string['rule_software_eolsoon_title'] = '{$a->name} {$a->version} reaches end of life soon';
 $string['rule_software_eolsoon_verify'] = 'The Security page shows the new version as supported.';
@@ -630,7 +677,7 @@ $string['settings_sampledays_desc'] = 'Individual slow requests and their call t
 $string['settings_securitycheck'] = 'Daily security check';
 $string['settings_securitycheck_desc'] = 'Once a day, download public release data from php.net and endoflife.date to tell you if your PHP is missing security fixes or your PHP, Moodle or database version is near its end of life. No information about your site is sent.';
 $string['settings_showbanner'] = 'Show the LMS Labs banner';
-$string['settings_showbanner_desc'] = 'Show information about LMS Labs plugins on Speed Up\'s pages. Only administrators see Speed Up\'s pages.';
+$string['settings_showbanner_desc'] = 'Show information about other LMS Labs plugins on Speed Up\'s pages. Off by default. Only administrators see Speed Up\'s pages.';
 $string['settings_slowms'] = 'Slow request threshold (ms)';
 $string['settings_slowms_desc'] = 'Requests slower than this are kept individually for a few days so you can inspect them.';
 $string['severity_critical'] = 'Critical';

@@ -35,7 +35,7 @@ class settings {
         'maxbuffermb' => 100,
         'retentiondays' => 35,
         'sampledays' => 7,
-        'showbanner' => 1,
+        'showbanner' => 0,
         'securitycheck' => 1,
     ];
 

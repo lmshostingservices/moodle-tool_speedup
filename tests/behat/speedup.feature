@@ -42,9 +42,11 @@ Feature: Speed Up guided plan and reports
     And I follow "Back to your plan"
     And I should see "Step 1 of 4"
 
-  Scenario: The LMS Labs banner can be turned off
-    Given the following config values are set as admin:
-      | showbanner | 0 | tool_speedup |
-    And I log in as "admin"
+  Scenario: The LMS Labs banner is off by default and can be turned on
+    Given I log in as "admin"
     When I navigate to "Reports > Speed Up" in site administration
     Then I should not see "Explore 76 more Moodle plugins"
+    And the following config values are set as admin:
+      | showbanner | 1 | tool_speedup |
+    And I navigate to "Reports > Speed Up" in site administration
+    And I should see "Explore 76 more Moodle plugins"

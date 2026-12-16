@@ -127,7 +127,7 @@ if ($hassiteconfig) {
             'tool_speedup/showbanner',
             get_string('settings_showbanner', 'tool_speedup'),
             get_string('settings_showbanner_desc', 'tool_speedup'),
-            1
+            0
         ));
     }
 }

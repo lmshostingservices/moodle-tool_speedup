@@ -58,6 +58,11 @@ class buffer {
         if (is_dir($dir)) {
             return true;
         }
+        if (empty($CFG->tool_speedup_bufferdir)) {
+            // Default location: let Moodle's File API create the temporary folder.
+            return make_temp_directory('tool_speedup/buffer', false) !== false;
+        }
+        // A folder chosen in config.php ($CFG->tool_speedup_bufferdir) lies outside Moodle's data folders.
         $permissions = isset($CFG->directorypermissions) ? $CFG->directorypermissions : 02777;
         return @mkdir($dir, $permissions, true) || is_dir($dir);
     }
